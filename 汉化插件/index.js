@@ -1156,7 +1156,95 @@
     'Cookies by Site': '按站点管理 Cookie',
     'Clear Browsing Data?': '确认清除浏览数据？',
     'Search sites...': '搜索站点...',
-    'Enable Browser Agent': '启用浏览器智能体'
+    'Enable Browser Agent': '启用浏览器智能体',
+
+    // ==================== v2.36.0 新增：悬浮输入框 / Worktree 分叉 / SSH 远程 / 定时任务 / 语音停靠栏 / 会话搜索 ====================
+    'Ask anything': '随便问点什么...',
+    'Record Audio': '录制语音',
+    'Conversation input': '对话输入框',
+    'Subagent needs approval': '子智能体等待审批',
+    'Question waiting': '等待回答问题',
+    'Action required': '需要您确认操作',
+    'Unread message': '未读回复',
+    'Fork Conversation': '创建对话分支',
+    'Creating Fork...': '正在创建分支...',
+    'Fork in Current Folder': '在当前文件夹中分叉',
+    'Keeps working in this folder. Nothing is copied.': '继续在当前目录工作，不复制任何文件。',
+    'Rewinds the conversation only. Files in this folder stay as they are now.': '仅回溯对话上下文，当前目录中的文件保持现状。',
+    'Fork in New Git Worktree': '在新建 Git 工作树 (Worktree) 中分叉',
+    'Creates a git worktree of this repository, with a working copy of its own.': '为当前仓库创建独立的 Git Worktree 副本并在其中工作。',
+    'Creating git worktree for the forked conversation...': '正在为分支对话创建 Git 工作树...',
+    'Continue as a New Conversation': '作为新对话继续',
+    'Continue as a new conversation': '作为新对话继续',
+    'Stop side question': '停止旁路提问',
+    'Delete side question': '删除旁路提问',
+    'Unknown Worktree': '未知工作树',
+    'Loading worktrees...': '正在加载工作树...',
+    'Local Checkout': '本地检出目录',
+    'Connect to SSH Host': '连接 SSH 远程主机',
+    'Connect to SSH Host...': '连接 SSH 远程主机...',
+    'New Remote Project': '新建远程项目',
+    'Enter [user@]host[:port], or pick a host from your SSH config.': '输入 [user@]host[:port]，或从 SSH 配置中选择主机。',
+    'SSH host': 'SSH 主机地址',
+    'SSH Host': 'SSH 主机',
+    'SSH Config': 'SSH 配置文件',
+    "Couldn't load your SSH hosts": '无法加载您的 SSH 主机列表',
+    'No matching hosts': '无匹配的主机',
+    'No hosts in ~/.ssh/config yet': '~/.ssh/config 中暂无主机配置',
+    "Create a project on a machine you reach over SSH. It opens in that host's own window.": '在通过 SSH 连接的远程机器上创建项目，并将在该主机的独立窗口中打开。',
+    'Remove from Recent': '从最近记录中移除',
+    'Hide from this list': '从当前列表中隐藏',
+    'Show in the list again': '重新在列表中显示',
+    'Switch To': '切换至',
+    'This computer': '当前电脑',
+    'Run Now': '立即运行',
+    'Always on': '常驻运行',
+    'Next run': '下次运行',
+    'Last run': '上次运行',
+    'Untrusted sidecar': '未受信任的后台组件 (Sidecar)',
+    'Where it runs': '运行位置',
+    'Create a project first.': '请先创建一个项目。',
+    'New automation': '新建自动化任务',
+    'What should it do?': '您希望它执行什么任务？',
+    'Where should it run?': '在哪里运行？',
+    'When should it run?': '何时运行？',
+    'Refresh all credentials': '刷新全部凭据',
+    'Creates a local automation that runs on this computer': '创建在当前电脑本地运行的自动化任务',
+    'Create with Prompt': '通过提示词创建',
+    'Automation credentials expired': '自动化任务凭据已过期',
+    'Automation credentials expiring soon': '自动化任务凭据即将过期',
+    'Unmute mic': '取消静音麦克风',
+    'Mute mic': '静音麦克风',
+    'Back to chat': '返回对话',
+    'Live chat in progress': '实时对话进行中',
+    'Voice mode in progress': '语音模式进行中',
+    'Drag to move': '按住拖动位置',
+    'Add files': '添加文件',
+    'Drop to attach': '松开以添加附件',
+    'Message this chat': '向当前对话发送消息',
+    'Close message': '关闭消息框',
+    'Write a message': '输入消息',
+    'Live transcript': '实时通话记录',
+    'Voice transcript': '语音通话记录',
+    'Voice speed': '语音倍速',
+    'No mic audio detected': '未检测到麦克风音频输入',
+    'Switch mic': '切换麦克风',
+    'Dismiss microphone warning': '关闭麦克风提示',
+    'Using system default microphone': '正在使用系统默认麦克风',
+    'Summarizing call': '正在生成通话摘要',
+    'No matches': '无匹配结果',
+    'Search failed': '搜索失败',
+    'Search messages in this chat': '搜索当前对话中的消息',
+    'Clear search': '清空搜索',
+    'Hide matching messages list': '收起匹配消息列表',
+    'Show matching messages list': '展开匹配消息列表',
+    'Previous match': '上一处匹配',
+    'Previous (older) match (Shift+Enter)': '上一处（更早）匹配 (Shift+Enter)',
+    'Next match': '下一处匹配',
+    'Next (newer) match (Enter)': '下一处（更新）匹配 (Enter)',
+    'Close search': '关闭搜索',
+    'Close search (Esc)': '关闭搜索 (Esc)',
+    'Load older': '加载更早消息'
   };
 
   /**
@@ -1530,6 +1618,35 @@
     {
       pattern: /^Your quota for (.+) has been reached\. Switch to another available model to continue\.$/,
       replacement: '模型 $1 的配额已用尽，请切换其他可用模型以继续。'
+    },
+
+    // === v2.36.0 动态模板正则匹配 ===
+    {
+      pattern: /^(.+?)\s*\u2014\s*restore split view$/,
+      replacement: function (_match, statusLabel) {
+        const transStatus = DICTIONARY[statusLabel] || statusLabel;
+        return transStatus + ' \u2014 点击恢复分屏视图';
+      }
+    },
+    {
+      pattern: /^(\d+)\s+unread\s+(?:reply|replies|messages?)$/i,
+      replacement: '$1 条未读回复'
+    },
+    {
+      pattern: /^Couldn['\u2019]t connect to (.+)$/,
+      replacement: '无法连接到 $1'
+    },
+    {
+      pattern: /^Back to (.+)$/,
+      replacement: '返回 $1'
+    },
+    {
+      pattern: /^Open (.+), (.+)\. Summarizing call$/,
+      replacement: '打开 $1（$2）· 正在生成通话摘要'
+    },
+    {
+      pattern: /^(\d+\+?)\s+match(?:es)?$/,
+      replacement: '$1 处匹配'
     }
   ];
 
@@ -2397,9 +2514,450 @@
     };
   }
 
+  /**
+   * 启动 v2.36.0 原生 WebContentsView 内置浏览器镂空壁纸裁剪同步器：
+   * 当 body 处于 data-has-browser-hole="true" 时，动态测量所有可见 [data-browser-hole] 矩形坐标，
+   * 以 polygon(evenodd, ...) 写入根元素 --bg-browser-hole-clip 变量，使内置浏览器洞口精准透视底层网页，同时其余全屏区域完整保留晨雾壁纸。
+   *
+   * @function startBrowserHoleClipSync
+   * @returns {() => void} 用于断开所有观察器、移除事件监听并清理内联 CSS 变量的销毁函数
+   * @throws {never} 内部捕获所有 DOM / Observer 异常，确保不中断宿主插件执行流
+   */
+  function startBrowserHoleClipSync() {
+    let active = true;
+    let rafId = 0;
+    let lastClipValue = '';
+    let dragListening = false;
+    /** @type {ResizeObserver|null} */
+    let resizeObserver = null;
+    /** @type {MutationObserver|null} */
+    let bodyObserver = null;
+    /** @type {Set<Element>} */
+    const observedHoles = new Set();
+
+    /**
+     * 将浮点像素坐标规整至 0.5px 精度，避免亚像素微小抖动引发频繁样式写入
+     *
+     * @function roundHalfPx
+     * @param {number} val - 原始像素坐标数值
+     * @returns {number} 规整后的坐标数值
+     * @throws {never} 不抛出异常
+     */
+    function roundHalfPx(val) {
+      return Math.round((Number(val) || 0) * 2) / 2;
+    }
+
+    /**
+     * 立即读取当前所有活跃浏览器洞口几何边界并同步更新 --bg-browser-hole-clip
+     *
+     * @function syncHoleClipNow
+     * @returns {void}
+     * @throws {never} 内部安全捕获异常
+     */
+    function syncHoleClipNow() {
+      rafId = 0;
+      if (!active || typeof document === 'undefined' || !document.body || !document.documentElement) return;
+      try {
+        const hasHole = document.body.getAttribute('data-has-browser-hole') === 'true';
+        if (!hasHole) {
+          if (lastClipValue !== '') {
+            document.documentElement.style.removeProperty('--bg-browser-hole-clip');
+            lastClipValue = '';
+          }
+          if (resizeObserver && observedHoles.size > 0) {
+            resizeObserver.disconnect();
+            observedHoles.clear();
+          }
+          if (dragListening) {
+            window.removeEventListener('pointermove', onPointerMoveWhileDragging, { passive: true });
+            dragListening = false;
+          }
+          return;
+        }
+
+        if (!dragListening) {
+          window.addEventListener('pointermove', onPointerMoveWhileDragging, { passive: true });
+          dragListening = true;
+        }
+
+        const holeNodes = document.querySelectorAll('[data-browser-hole]:not([data-browser-hole="false"])');
+        const currentSet = new Set();
+        const segments = ['0px 0px, 100vw 0px, 100vw 100vh, 0px 100vh, 0px 0px'];
+
+        for (let i = 0; i < holeNodes.length; i++) {
+          const el = holeNodes[i];
+          currentSet.add(el);
+          if (resizeObserver && !observedHoles.has(el)) {
+            resizeObserver.observe(el);
+            observedHoles.add(el);
+          }
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) continue;
+          const l = roundHalfPx(Math.max(0, rect.left));
+          const t = roundHalfPx(Math.max(0, rect.top));
+          const r = roundHalfPx(Math.max(l, rect.right));
+          const b = roundHalfPx(Math.max(t, rect.bottom));
+          if (r - l < 1 || b - t < 1) continue;
+          segments.push(`0px 0px, ${l}px ${t}px, ${r}px ${t}px, ${r}px ${b}px, ${l}px ${b}px, ${l}px ${t}px, 0px 0px`);
+        }
+
+        if (resizeObserver) {
+          for (const oldEl of Array.from(observedHoles)) {
+            if (!currentSet.has(oldEl)) {
+              resizeObserver.unobserve(oldEl);
+              observedHoles.delete(oldEl);
+            }
+          }
+        }
+
+        const nextClip = `polygon(evenodd, ${segments.join(', ')})`;
+        if (nextClip !== lastClipValue) {
+          document.documentElement.style.setProperty('--bg-browser-hole-clip', nextClip);
+          lastClipValue = nextClip;
+        }
+      } catch {
+        // 忽略测量异常
+      }
+    }
+
+    /**
+     * 使用 requestAnimationFrame 合并同一渲染帧内的多次尺寸或位置变更请求
+     *
+     * @function scheduleHoleClipSync
+     * @returns {void}
+     * @throws {never} 不抛出异常
+     */
+    function scheduleHoleClipSync() {
+      if (!active || rafId) return;
+      if (typeof requestAnimationFrame === 'function') {
+        rafId = requestAnimationFrame(syncHoleClipNow);
+      } else {
+        syncHoleClipNow();
+      }
+    }
+
+    /**
+     * 在分屏条或抽屉按住拖拽期间按帧同步浏览器洞口平移位置，平时无按键移动零开销
+     *
+     * @function onPointerMoveWhileDragging
+     * @param {PointerEvent} e - 指针移动事件对象
+     * @returns {void}
+     * @throws {never} 不抛出异常
+     */
+    function onPointerMoveWhileDragging(e) {
+      if (e && e.buttons !== 0) {
+        scheduleHoleClipSync();
+      }
+    }
+
+    try {
+      if (typeof ResizeObserver === 'function') {
+        resizeObserver = new ResizeObserver(() => {
+          scheduleHoleClipSync();
+        });
+      }
+      if (typeof MutationObserver === 'function' && document.body) {
+        bodyObserver = new MutationObserver((mutations) => {
+          if (!active) return;
+          for (let i = 0; i < mutations.length; i++) {
+            const m = mutations[i];
+            if (m.type === 'attributes') {
+              scheduleHoleClipSync();
+              return;
+            }
+            if (m.type === 'childList' && document.body.getAttribute('data-has-browser-hole') === 'true') {
+              scheduleHoleClipSync();
+              return;
+            }
+          }
+        });
+        bodyObserver.observe(document.body, {
+          attributes: true,
+          attributeFilter: ['data-has-browser-hole', 'data-has-drawer-browser-hole', 'data-has-three-layer-browser-hole'],
+          childList: true,
+          subtree: true
+        });
+      }
+      window.addEventListener('resize', scheduleHoleClipSync, { passive: true });
+      syncHoleClipNow();
+    } catch (err) {
+      plugin?.log?.warn?.('启动内置浏览器镂空壁纸裁剪同步器异常: ' + err);
+    }
+
+    return () => {
+      active = false;
+      if (rafId && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (dragListening) {
+        window.removeEventListener('pointermove', onPointerMoveWhileDragging);
+        dragListening = false;
+      }
+      window.removeEventListener('resize', scheduleHoleClipSync);
+      if (bodyObserver) bodyObserver.disconnect();
+      if (resizeObserver) resizeObserver.disconnect();
+      observedHoles.clear();
+      if (typeof document !== 'undefined' && document.documentElement) {
+        document.documentElement.style.removeProperty('--bg-browser-hole-clip');
+      }
+    };
+  }
+
+  /**
+   * 启动左侧边栏虚拟列表快速划过悬停合并守护器：
+   * 在鼠标未按下（非拖拽）连续划过 [data-testid="conversation-list-sidebar"] 内的虚拟行 [data-index] 时，
+   * 保留浏览器原生 C++ CSS :hover 60fps+ 逐行即时高亮与按钮显现，同时对跨行冒泡至 React 根节点的 mouseover/mouseout
+   * 进行 85ms 停稳合并，消除每跨一行触发 30+ 虚拟节点同步重渲染、强制布局测量与预览毛玻璃浮层高频挂载造成的跳格掉帧。
+   *
+   * @function startSidebarHoverSmoothKeeper
+   * @returns {() => void} 用于移除捕获阶段监听并清理挂起定时器的销毁函数
+   * @throws {never} 内部捕获所有事件派发与 DOM 查询异常，确保不中断宿主事件流
+   */
+  function startSidebarHoverSmoothKeeper() {
+    const SETTLE_DELAY_MS = 85;
+    const SYNTH_FLAG = '__bgSidebarHoverSynthesized';
+    let active = true;
+    /** @type {ReturnType<typeof setTimeout>|number} */
+    let settleTimer = 0;
+    /** @type {Element|null} */
+    let pendingRowEl = null;
+    /** @type {Element|null} */
+    let pendingTargetEl = null;
+    /** @type {Element|null} */
+    let settledRowEl = null;
+    /** @type {Element|null} */
+    let settledTargetEl = null;
+    let settledLeaveSuppressed = false;
+    let lastClientX = 0;
+    let lastClientY = 0;
+
+    /**
+     * 清理当前挂起的跨行悬停合并定时器与待派发引用
+     *
+     * @function clearPendingTimer
+     * @returns {void}
+     * @throws {never} 不抛出异常
+     */
+    function clearPendingTimer() {
+      if (settleTimer) {
+        clearTimeout(settleTimer);
+        settleTimer = 0;
+      }
+      pendingRowEl = null;
+      pendingTargetEl = null;
+    }
+
+    /**
+     * 当已停稳行的离开事件曾被抑制、且指针未停稳在新行便离开列表或进入空白区时，补发离开事件以闭合状态机
+     *
+     * @function flushSuppressedLeave
+     * @param {Element|null} relatedEl - 指针当前移向的关联目标元素
+     * @returns {void}
+     * @throws {never} 内部安全捕获异常
+     */
+    function flushSuppressedLeave(relatedEl) {
+      const prevTarget = settledTargetEl && settledTargetEl.isConnected ? settledTargetEl : null;
+      const needDispatch = settledLeaveSuppressed && !!prevTarget;
+      settledRowEl = null;
+      settledTargetEl = null;
+      settledLeaveSuppressed = false;
+      if (!needDispatch) return;
+      try {
+        const outEv = new MouseEvent('mouseout', {
+          bubbles: true,
+          cancelable: true,
+          clientX: lastClientX,
+          clientY: lastClientY,
+          relatedTarget: relatedEl || null
+        });
+        Object.defineProperty(outEv, SYNTH_FLAG, { value: true });
+        prevTarget.dispatchEvent(outEv);
+      } catch {
+        // 忽略补发异常
+      }
+    }
+
+    /**
+     * 将已停稳的目标虚拟行悬停事件补发给 React 委托层，确保分组联动与悬停预览卡片正常响应
+     *
+     * @function flushPendingHover
+     * @returns {void}
+     * @throws {never} 内部安全捕获事件构造与派发异常
+     */
+    function flushPendingHover() {
+      settleTimer = 0;
+      if (!active || !pendingRowEl || !pendingTargetEl || !pendingTargetEl.isConnected) {
+        pendingRowEl = null;
+        pendingTargetEl = null;
+        return;
+      }
+      const nextRow = pendingRowEl;
+      const nextTarget = pendingTargetEl;
+      const prevTarget = settledTargetEl && settledTargetEl.isConnected ? settledTargetEl : null;
+      pendingRowEl = null;
+      pendingTargetEl = null;
+      settledRowEl = nextRow;
+      settledTargetEl = nextTarget;
+      settledLeaveSuppressed = false;
+
+      try {
+        if (prevTarget && prevTarget !== nextTarget) {
+          const outEv = new MouseEvent('mouseout', {
+            bubbles: true,
+            cancelable: true,
+            clientX: lastClientX,
+            clientY: lastClientY,
+            relatedTarget: nextTarget
+          });
+          Object.defineProperty(outEv, SYNTH_FLAG, { value: true });
+          prevTarget.dispatchEvent(outEv);
+        }
+
+        const overEv = new MouseEvent('mouseover', {
+          bubbles: true,
+          cancelable: true,
+          clientX: lastClientX,
+          clientY: lastClientY,
+          relatedTarget: prevTarget
+        });
+        Object.defineProperty(overEv, SYNTH_FLAG, { value: true });
+        nextTarget.dispatchEvent(overEv);
+      } catch {
+        // 忽略合成事件派发异常
+      }
+    }
+
+    /**
+     * 捕获阶段处理 mouseover：同行内移动零延迟放行，跨虚拟行快速移动合并为停稳后单次触发
+     *
+     * @function onMouseOverCapture
+     * @param {MouseEvent} e - 浏览器原生鼠标移入事件对象
+     * @returns {void}
+     * @throws {never} 内部安全捕获异常
+     */
+    function onMouseOverCapture(e) {
+      if (!active || !e || e[SYNTH_FLAG] || e.buttons !== 0) return;
+      try {
+        const target = e.target instanceof Element ? e.target : null;
+        if (!target) return;
+
+        const sidebar = target.closest('[data-testid="conversation-list-sidebar"]');
+        if (!sidebar) {
+          if (pendingRowEl || settledRowEl) {
+            clearPendingTimer();
+            flushSuppressedLeave(target);
+          }
+          return;
+        }
+
+        const rowEl = target.closest('[data-index]');
+        if (!rowEl) {
+          clearPendingTimer();
+          flushSuppressedLeave(target);
+          return;
+        }
+
+        // 已停稳行内部子元素（如新建对话 +、更多菜单 ...、归档/置顶图标与 Tooltip）零延迟原生放行
+        if (rowEl === settledRowEl) {
+          clearPendingTimer();
+          settledLeaveSuppressed = false;
+          settledTargetEl = target;
+          return;
+        }
+
+        e.stopPropagation();
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        pendingTargetEl = target;
+
+        if (rowEl !== pendingRowEl) {
+          pendingRowEl = rowEl;
+          if (settleTimer) clearTimeout(settleTimer);
+          settleTimer = setTimeout(flushPendingHover, SETTLE_DELAY_MS);
+        }
+      } catch {
+        // 忽略捕获阶段处理异常
+      }
+    }
+
+    /**
+     * 捕获阶段处理 mouseout：移出侧边栏或同行内移动直接放行，跨行快速划过期间抑制中间态重渲染
+     *
+     * @function onMouseOutCapture
+     * @param {MouseEvent} e - 浏览器原生鼠标移出事件对象
+     * @returns {void}
+     * @throws {never} 内部安全捕获异常
+     */
+    function onMouseOutCapture(e) {
+      if (!active || !e || e[SYNTH_FLAG] || e.buttons !== 0) return;
+      try {
+        const target = e.target instanceof Element ? e.target : null;
+        if (!target) return;
+
+        const sidebar = target.closest('[data-testid="conversation-list-sidebar"]');
+        if (!sidebar) return;
+
+        const related = e.relatedTarget instanceof Element ? e.relatedTarget : null;
+        // 完整离开侧边栏列表时立即清理挂起态并放行原生 mouseout，保证分组高亮与预览浮层即时收起
+        if (!related || !sidebar.contains(related)) {
+          lastClientX = e.clientX;
+          lastClientY = e.clientY;
+          clearPendingTimer();
+          flushSuppressedLeave(related);
+          return;
+        }
+
+        // 已停稳行内部移动放行，保证按钮 Tooltip 正常关闭
+        if (settledRowEl && settledRowEl.contains(target) && settledRowEl.contains(related)) {
+          return;
+        }
+
+        if (settledRowEl && settledRowEl.contains(target)) {
+          settledLeaveSuppressed = true;
+        }
+        e.stopPropagation();
+      } catch {
+        // 忽略捕获阶段处理异常
+      }
+    }
+
+    /**
+     * 鼠标按下或点击前若存在尚未派发的停稳行悬停态，立即同步冲刷以保证交互状态一致
+     *
+     * @function onPointerDownCapture
+     * @returns {void}
+     * @throws {never} 不抛出异常
+     */
+    function onPointerDownCapture() {
+      if (settleTimer) {
+        clearTimeout(settleTimer);
+        flushPendingHover();
+      }
+    }
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('mouseover', onMouseOverCapture, true);
+      document.addEventListener('mouseout', onMouseOutCapture, true);
+      document.addEventListener('pointerdown', onPointerDownCapture, true);
+    }
+
+    return () => {
+      active = false;
+      clearPendingTimer();
+      settledRowEl = null;
+      settledTargetEl = null;
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('mouseover', onMouseOverCapture, true);
+        document.removeEventListener('mouseout', onMouseOutCapture, true);
+        document.removeEventListener('pointerdown', onPointerDownCapture, true);
+      }
+    };
+  }
+
   // 执行启动并注册清理回调
   if (typeof plugin !== 'undefined' && plugin && typeof plugin.onDispose === 'function') {
-    plugin.log?.info('正在启动 Antigravity 2.0 深度简体中文汉化插件 (v1.2)...');
+    plugin.log?.info('正在启动 Antigravity 2.0 深度简体中文汉化插件 (v1.4 - 适配 Antigravity 2.36.0)...');
     const observer = initLocalization();
 
     // 启动高可靠窗口控制条透明化保活
@@ -2408,10 +2966,18 @@
     // 启动流程图大背景透明化保活
     const disposeMermaidKeeper = startMermaidTransparencyKeeper();
 
+    // 启动原生内置浏览器镂空壁纸裁剪同步器
+    const disposeBrowserHoleSync = startBrowserHoleClipSync();
+
+    // 启动左侧边栏虚拟列表快速划过悬停合并守护器
+    const disposeSidebarHoverKeeper = startSidebarHoverSmoothKeeper();
+
     plugin.onDispose(function () {
       observer.disconnect();
       disposeTitleBarKeeper();
       disposeMermaidKeeper();
+      disposeBrowserHoleSync();
+      disposeSidebarHoverKeeper();
       plugin.log?.info('已卸载简体中文汉化插件');
     });
   } else {
@@ -2421,11 +2987,15 @@
         initLocalization();
         startTitleBarKeeper();
         startMermaidTransparencyKeeper();
+        startBrowserHoleClipSync();
+        startSidebarHoverSmoothKeeper();
       }, { once: true });
     } else {
       initLocalization();
       startTitleBarKeeper();
       startMermaidTransparencyKeeper();
+      startBrowserHoleClipSync();
+      startSidebarHoverSmoothKeeper();
     }
   }
 })();

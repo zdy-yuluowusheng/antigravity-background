@@ -1,18 +1,17 @@
 /**
  * @name        透明UI主题
- * @description 基于 wallhaven 晨雾松林丁达尔光壁纸定制的高级透明主题 (v2.34.0 全局单层外框与一线分割统一版)
+ * @description 基于 wallhaven 晨雾松林丁达尔光壁纸定制的高级透明主题 (v2.36.0 悬浮输入框与浏览器镂空全栈适配版)
  * @author      Antigravity Assistant
- * @version     2.34.0
+ * @version     2.36.0
  */
 
-/* ================= 1. 变量与纯黑容器全面穿透 (含 v2.30.0 Onyx 新主题引擎适配) ================= */
+/* ================= 1. 变量与纯黑容器全面穿透 (含 v2.36.0 统一 agy-theme 主题引擎适配) ================= */
 :root,
 html,
 body,
 body[data-agy-theme],
-body[data-newux-theme="onyx"],
-body[data-agy-theme][data-newux-theme="onyx"].dark,
-body[data-agy-theme][data-newux-theme="onyx"].light {
+body[data-agy-theme].dark,
+body[data-agy-theme].light {
     --background: 0 0% 0% / 0 !important;
     --body-background: transparent !important;
     --shell: transparent !important;
@@ -27,9 +26,11 @@ body[data-agy-theme][data-newux-theme="onyx"].light {
     --sidebar-accent: rgba(52, 211, 153, 0.16) !important;
     --card: 0 0% 0% / 0 !important;
     --card-border: 0 0% 0% / 0 !important;
+    --card-edge: rgba(255, 255, 255, 0.10) !important;
     --glass: rgba(13, 21, 18, 0.28) !important;
     --glass-border: rgba(255, 255, 255, 0.16) !important;
     --glass-highlight: rgba(255, 255, 255, 0.08) !important;
+    --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.24) !important;
     --onyx-frame: transparent !important;
     --onyx-well: rgba(255, 255, 255, 0.08) !important;
     --onyx-raised: transparent !important;
@@ -100,6 +101,26 @@ body::before {
     pointer-events: none !important;
     transform: translateZ(0) !important;
     will-change: transform !important;
+}
+
+/* v2.36.0 原生 WebContentsView 内置浏览器镂空透视兼容：
+   1. 配合插件动态测量的 --bg-browser-hole-clip (polygon evenodd)，精准裁空 [data-browser-hole] 矩形洞口以透视下层网页，其余全屏区域完整保留晨雾壁纸；
+   2. 若未启用插件导致该变量缺省，自动回退为裁空隐藏壁纸伪元素，优先确保内置浏览器网页画面绝不被壁纸遮挡。 */
+body[data-has-browser-hole="true"]::before {
+    clip-path: var(--bg-browser-hole-clip, inset(0 0 0 100%)) !important;
+}
+
+body[data-has-browser-hole="true"] [data-split-sash],
+body[data-has-browser-hole="true"] .agy-inset-shell > [data-split-root] > [data-split-sash],
+body[data-has-browser-hole="true"] [data-pane-id][data-has-browser-hole="true"],
+body[data-has-browser-hole="true"] [data-side-panel-body][data-has-browser-hole="true"],
+body[data-has-browser-hole="true"] [data-main-content-body][data-has-browser-hole="true"],
+[data-browser-hole]:not([data-browser-hole="false"]) {
+    background-color: transparent !important;
+    background: transparent !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 
 /* ================= 3. 顶部导航/标题栏：微光极窄通透条 ================= */
@@ -232,13 +253,12 @@ nav {
 /* 彻底移除左侧侧边栏全区域（含顶部折叠/后退/前进/搜索图标、中间列表项、底部系统设置按钮）的背景遮罩与圆角线框 */
 [data-testid="conversation-list-sidebar"] button,
 [data-testid="conversation-list-sidebar"] a,
+[data-testid="conversation-list-sidebar"] [data-testid="project-header-container"],
 [data-testid="conversation-list-sidebar"] [class*="headerbtn"],
 [data-testid="conversation-list-sidebar"] [class*="bg-sidebar"],
 [data-testid="conversation-list-sidebar"] [class*="bg-muted"],
 [data-testid="conversation-list-sidebar"] [data-testid="lifted-context-menu-trigger"],
-:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, .bg-sidebar, [class*="sidebar"]:not([class*="auxiliary"])) button:not([data-active="true"]):not([aria-selected="true"]),
-:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, .bg-sidebar, [class*="sidebar"]:not([class*="auxiliary"])) a:not([data-active="true"]):not([aria-selected="true"]),
-:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, .bg-sidebar, [class*="sidebar"]:not([class*="auxiliary"])) [role="button"]:not([data-active="true"]):not([aria-selected="true"]),
+:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, [role="navigation"]) :is(button, a, [role="button"]):not([data-active="true"]):not([aria-selected="true"]),
 [data-testid="new-conversation-button"],
 [data-testid="history-button"],
 [data-testid="automations-button"],
@@ -255,13 +275,16 @@ button[data-testid*="settings"]:not([role="dialog"] button) {
     -webkit-backdrop-filter: none !important;
 }
 
-/* 鼠标悬停在普通侧边栏按钮与条目（含顶部导航小图标与底部系统设置）时的微光高亮交互，移开后恢复纯透明 */
-[data-testid="conversation-list-sidebar"] button:hover,
-[data-testid="conversation-list-sidebar"] a:hover,
-[data-testid="conversation-list-sidebar"] [class*="headerbtn"]:hover,
-:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, .bg-sidebar, [class*="sidebar"]:not([class*="auxiliary"])) button:not([data-active="true"]):not([aria-selected="true"]):hover,
-:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, .bg-sidebar, [class*="sidebar"]:not([class*="auxiliary"])) a:not([data-active="true"]):not([aria-selected="true"]):hover,
-:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, .bg-sidebar, [class*="sidebar"]:not([class*="auxiliary"])) [role="button"]:not([data-active="true"]):not([aria-selected="true"]):hover,
+/* 侧边栏虚拟列表项启用样式与布局隔离，防止单行悬停失效扩散至整个虚拟列表 */
+[data-testid="conversation-list-sidebar"] > div > div[data-index] {
+    contain: layout style;
+}
+
+/* 鼠标悬停在侧边栏项目行与普通导航按钮时的单层统一微光高亮（消除双层叠加与右侧操作区悬停熄灭死角） */
+[data-testid="conversation-list-sidebar"] [data-testid="project-header-container"]:hover,
+[data-testid="conversation-list-sidebar"] button:not([data-project-card]):not([data-testid="project-header-actions"] *):not(.agy-row-actions *):hover,
+[data-testid="conversation-list-sidebar"] a:not(.agy-sidebar-row > a):not([data-testid="project-header-actions"] *):not(.agy-row-actions *):hover,
+:where([data-testid="sidebar"], aside:not([class*="auxiliary"]), nav, [role="navigation"]) :is(button, a, [role="button"]):not([data-testid="conversation-list-sidebar"] *):not([data-active="true"]):not([aria-selected="true"]):hover,
 [data-testid="new-conversation-button"]:hover,
 [data-testid="history-button"]:hover,
 [data-testid="automations-button"]:hover,
@@ -273,6 +296,26 @@ button[data-testid*="settings"]:not([role="dialog"] button):hover {
     border-color: transparent !important;
     box-shadow: none !important;
     border-radius: 8px !important;
+}
+
+/* 项目行与会话行右侧悬浮操作小图标（新建对话 + / 更多选项 ... / 置顶 / 归档）独立精致微光反馈 */
+[data-testid="conversation-list-sidebar"] [data-testid="project-header-actions"] :is(button, a):hover,
+[data-testid="conversation-list-sidebar"] .agy-row-actions :is(button, a):hover {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 6px !important;
+}
+
+/* 锁定项目标题按钮常驻右内边距，消除悬停时 pr-2 -> pr-16 引发的逐行文字重排抖动，改用合成层渐变柔和避让右侧图标 */
+[data-testid="conversation-list-sidebar"] button[data-testid="project-header"]:not([class*="4.75rem"]) {
+    padding-right: 0.5rem !important;
+}
+
+[data-testid="conversation-list-sidebar"] [data-testid="project-header-container"]:is(:hover, :focus-within) button[data-testid="project-header"]:not([class*="4.75rem"]) > span:first-child {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent calc(100% - 46px)) !important;
+    mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent calc(100% - 46px)) !important;
 }
 
 /* 彻底清除右侧操作按钮栏(kebab三点/pin图钉/archive归档)外层容器的内联渐变黑底与色块遮罩 */
@@ -566,14 +609,14 @@ html body :is(
     -webkit-backdrop-filter: none !important;
 }
 
-/* 顶栏右侧次要图标按钮（@ 引用、复制等）：平时无框纯透明，仅悬停微光 */
-html body :is(
+/* 顶栏右侧次要图标按钮（@ 引用、复制等）：平时无框纯透明，仅悬停微光（收窄作用域，避免侧边栏按钮悬停触发 :has 回溯） */
+:is([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
     div[class*="whitespace-pre-wrap"][class*="rounded"],
     div[class*="word-break-all"][class*="rounded"],
     [class*="agy-code-block"],
     [data-testid*="code-block"]:not(pre):not(code),
-    [data-testid="conversation-view"] div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"])):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not(.prose):not([class*="prose"])
-) > div:first-child:not(:has(pre, .code-block)) button {
+    div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"])):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not(.prose):not([class*="prose"])
+) > div:first-child:not(:has(pre, .code-block)) button:not([data-project-card]) {
     background-color: transparent !important;
     background: transparent !important;
     border: none !important;
@@ -583,13 +626,13 @@ html body :is(
     transition: background-color 0.16s ease, color 0.16s ease !important;
 }
 
-html body :is(
+:is([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
     div[class*="whitespace-pre-wrap"][class*="rounded"],
     div[class*="word-break-all"][class*="rounded"],
     [class*="agy-code-block"],
     [data-testid*="code-block"]:not(pre):not(code),
-    [data-testid="conversation-view"] div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"])):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not(.prose):not([class*="prose"])
-) > div:first-child:not(:has(pre, .code-block)) button:hover {
+    div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"])):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not(.prose):not([class*="prose"])
+) > div:first-child:not(:has(pre, .code-block)) button:not([data-project-card]):hover {
     background-color: rgba(255, 255, 255, 0.12) !important;
     background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
@@ -1278,13 +1321,15 @@ form {
  * 3. 将总览 (Overview)、审查 (Review)、终端 (Terminal) 面板内部字体明度在原有基础上升高约 20 个百分点。
  */
 
-/* 11.1 右侧辅助面板整体外层容器通透微光 (精确限定选择器，严密排除主会话窗口与文档预览正文) */
-aside[class*="auxiliary"],
-[class*="auxiliaryPane"],
-[data-testid*="auxiliary-pane"],
-[class*="ArtifactViewer"]:not(:has(section.codex-docx-preview, .codex-docx-preview-wrapper)),
-[data-testid="running-items-panel"],
-div[class*="group/pane"]:not(:has([data-testid="conversation-view"])):has([data-testid*="terminal"], [class*="xterm"], [data-testid*="diff"], [data-testid*="review"], [data-testid*="overview"]) {
+/* 11.1 右侧辅助面板整体外层容器通透微光 (精确限定选择器，严密排除主会话窗口、文档预览正文与原生浏览器镂空面板) */
+:is(
+    aside[class*="auxiliary"],
+    [class*="auxiliaryPane"],
+    [data-testid*="auxiliary-pane"],
+    [class*="ArtifactViewer"]:not(:has(section.codex-docx-preview, .codex-docx-preview-wrapper)),
+    [data-testid="running-items-panel"],
+    div[class*="group/pane"]:not(:has([data-testid="conversation-view"])):has([data-testid*="terminal"], [class*="xterm"], [data-testid*="diff"], [data-testid*="review"], [data-testid*="overview"])
+):not([data-has-browser-hole="true"]):not(:has([data-browser-hole]:not([data-browser-hole="false"]))) {
     background-color: rgba(12, 19, 16, 0.60) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
@@ -1563,12 +1608,13 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
     border-color: rgba(255, 255, 255, 0.32) !important;
 }
 
-[data-testid="aux-pane-new-tab-view"] svg:not(button svg):not(a svg) {
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"]) svg:not(button svg):not(a svg) {
     color: rgba(255, 255, 255, 0.72) !important;
 }
 
-/* 内嵌搜索结果列表容器保持纯透明，防止被全局浮动 listbox 规则赋予深色背景卡片 */
-[data-testid="aux-pane-new-tab-view"] div[role="listbox"] {
+/* 内嵌搜索结果列表容器保持纯透明，防止被全局浮动 listbox 规则赋予深色背景卡片 (兼容 v2.36.0 side-panel-new-tab-view) */
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"]) div[role="listbox"],
+[data-side-panel-body] [data-testid="side-panel-new-tab-view"] [role="listbox"] {
     background-color: transparent !important;
     background: transparent !important;
     backdrop-filter: none !important;
@@ -1579,17 +1625,16 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
 }
 
 /* 2. 右侧边栏所有功能项、搜索结果项与 PanelItemRow 行平时状态：纯透明无黑底无边框 */
-[data-aux-pane-open] [data-testid^="new-tab-card-"],
-[data-aux-pane-open] [data-testid^="new-tab-result-"],
-[data-aux-pane-open] [data-testid^="overview-panel-row-"],
-[data-aux-pane-open] [data-testid="overview-decorator-row"],
-[data-aux-pane-open] [data-testid="background-task-row"],
-[data-aux-pane-open] [data-testid="artifact-row"],
-[data-aux-pane-open] [data-testid="change-row"],
-[data-aux-pane-open] [data-testid="changed-file-row"],
-[data-aux-pane-open] [data-testid="sidecar-row"],
-[data-aux-pane-open] [data-testid^="accumulated-item-"],
-:is([data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"]) :is(button, a, div[role="button"], [class*="hover:bg-secondary"], [class*="hover:bg-muted"], [class*="group-hover:bg-secondary"], [class*="group-hover:bg-muted"]):not([data-testid="new-tab-search-input"]) {
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="new-tab-card-"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="new-tab-result-"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="overview-panel-row-"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="overview-decorator-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="background-task-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="artifact-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="changed-file-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="sidecar-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="accumulated-item-"],
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"], [data-side-panel-body] [data-testid^="overview-"]) :is(button, a, div[role="button"], [class*="hover:bg-secondary"], [class*="hover:bg-muted"], [class*="group-hover:bg-secondary"], [class*="group-hover:bg-muted"]):not([data-testid="new-tab-search-input"]) {
     background-color: transparent !important;
     background: transparent !important;
     border: none !important;
@@ -1602,26 +1647,24 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
 }
 
 /* 3. 鼠标悬停 (:hover) 与选中激活 (aria-selected / aria-current / bg-secondary / bg-muted) 状态：彻底消除纯黑长条，呈现柔和白色半透明微光 */
-[data-aux-pane-open] [data-testid^="new-tab-card-"]:is(:hover, :focus-visible),
-[data-aux-pane-open] [data-testid^="new-tab-result-"]:is(:hover, :focus-visible, [aria-selected="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] [data-testid^="overview-panel-row-"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid^="overview-panel-row-"],
-[data-aux-pane-open] [data-testid="overview-decorator-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid="overview-decorator-row"],
-[data-aux-pane-open] [data-testid="background-task-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid="background-task-row"],
-[data-aux-pane-open] [data-testid="artifact-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid="artifact-row"],
-[data-aux-pane-open] [data-testid="change-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid="change-row"],
-[data-aux-pane-open] [data-testid="changed-file-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid="changed-file-row"],
-[data-aux-pane-open] [data-testid="sidecar-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid="sidecar-row"],
-[data-aux-pane-open] [data-testid^="accumulated-item-"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
-[data-aux-pane-open] .group:hover > [data-testid^="accumulated-item-"],
-:is([data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"]) :is(button, a, div[role="button"], [class*="hover:bg-secondary"], [class*="hover:bg-muted"]):not([data-testid="new-tab-search-input"]):is(:hover, :focus-visible, [aria-selected="true"], [aria-current="true"], .bg-secondary, .bg-muted),
-:is([data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"]) .group:hover > :is([class*="group-hover:bg-secondary"], [class*="group-hover:bg-muted"]) {
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="new-tab-card-"]:is(:hover, :focus-visible),
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="new-tab-result-"]:is(:hover, :focus-visible, [aria-selected="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="overview-panel-row-"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) .group:hover > [data-testid^="overview-panel-row-"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="overview-decorator-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) .group:hover > [data-testid="overview-decorator-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="background-task-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) .group:hover > [data-testid="background-task-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="artifact-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) .group:hover > [data-testid="artifact-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="changed-file-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) .group:hover > [data-testid="changed-file-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid="sidecar-row"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) .group:hover > [data-testid="sidecar-row"],
+:is([data-aux-pane-open], [data-side-panel-body]) [data-testid^="accumulated-item-"]:is(:hover, :focus-visible, [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-aux-pane-open], [data-side-panel-body]) .group:hover > [data-testid^="accumulated-item-"],
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"], [data-side-panel-body] [data-testid^="overview-"]) :is(button, a, div[role="button"], [class*="hover:bg-secondary"], [class*="hover:bg-muted"]):not([data-testid="new-tab-search-input"]):is(:hover, :focus-visible, [aria-selected="true"], [aria-current="true"], .bg-secondary, .bg-muted),
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"], [data-side-panel-body] [data-testid^="overview-"]) .group:hover > :is([class*="group-hover:bg-secondary"], [class*="group-hover:bg-muted"]) {
     background-color: rgba(255, 255, 255, 0.14) !important;
     background: rgba(255, 255, 255, 0.14) !important;
     color: #ffffff !important;
@@ -1631,7 +1674,7 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
 }
 
 /* 防止外层 .group[class*="hover:bg-secondary"] 与内层子按钮同时叠加两层半透明微光 */
-:is([data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"]) .group:is([class*="hover:bg-secondary"], [class*="hover:bg-muted"]):hover > :is(button, a, div[role="button"]) {
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"], [data-testid="overview-panel"], [data-aux-pane-open] [data-testid^="overview-"], [data-side-panel-body] [data-testid^="overview-"]) .group:is([class*="hover:bg-secondary"], [class*="hover:bg-muted"]):hover > :is(button, a, div[role="button"]) {
     background-color: transparent !important;
     background: transparent !important;
 }
@@ -1749,23 +1792,23 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
 }
 
 /* 4. 彻底清除列表项右侧悬浮操作区与顶部 Tab 关闭按钮容器的内联 linear-gradient(..., var(--secondary)/var(--muted) 25%) 黑色渐变遮罩 */
-[data-aux-pane-open] div[style*="var(--secondary)"],
-[data-aux-pane-open] div[style*="var(--muted)"],
-[data-testid="aux-pane-new-tab-view"] div[style*="var(--secondary)"],
-[data-aux-pane-open] .group > div.absolute[style*="linear-gradient"],
-[data-aux-pane-open] button[data-tab-id] div[style*="linear-gradient"] {
+:is([data-aux-pane-open], [data-side-panel-body]) div[style*="var(--secondary)"],
+:is([data-aux-pane-open], [data-side-panel-body]) div[style*="var(--muted)"],
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"]) div[style*="var(--secondary)"],
+:is([data-aux-pane-open], [data-side-panel-body]) .group > div.absolute[style*="linear-gradient"],
+:is([data-aux-pane-open], [data-side-panel-body]) button[data-tab-id] div[style*="linear-gradient"] {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
 }
 
 /* 分组小标题（如 Background Commands）与计数圆徽章微光提亮 */
-[data-testid="aux-pane-new-tab-view"] [data-testid^="new-tab-group-"],
-[data-aux-pane-open] span.bg-border.rounded-full {
+:is([data-testid="side-panel-new-tab-view"], [data-testid="aux-pane-new-tab-view"]) [data-testid^="new-tab-group-"],
+:is([data-aux-pane-open], [data-side-panel-body]) span.bg-border.rounded-full {
     color: rgba(255, 255, 255, 0.85) !important;
 }
 
-[data-aux-pane-open] span.bg-border.rounded-full {
+:is([data-aux-pane-open], [data-side-panel-body]) span.bg-border.rounded-full {
     background-color: rgba(255, 255, 255, 0.16) !important;
     opacity: 0.9 !important;
 }
@@ -1894,7 +1937,7 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* ================= 13. 滚动条美化 ================= */
+/* ================= 13. 滚动条美化与左侧分屏条防遮挡优化 ================= */
 ::-webkit-scrollbar {
     width: 6px !important;
     height: 6px !important;
@@ -1910,6 +1953,49 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
     background: rgba(255, 255, 255, 0.35) !important;
 }
 
+/* 左侧边栏滚动容器专属加宽热区（8px 完整可点击宽度 + 透明内边距呈现纤细视觉，悬停自动加粗，彻底解决难对准与断触） */
+:is([data-testid="conversation-list-sidebar"], [data-sidebar-scroll-container="true"], [role="navigation"] .overflow-y-auto)::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+:is([data-testid="conversation-list-sidebar"], [data-sidebar-scroll-container="true"], [role="navigation"] .overflow-y-auto)::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.20) !important;
+    background: rgba(255, 255, 255, 0.20) !important;
+    border: 2px solid transparent !important;
+    background-clip: content-box !important;
+    border-radius: 9999px !important;
+}
+
+:is([data-testid="conversation-list-sidebar"], [data-sidebar-scroll-container="true"], [role="navigation"] .overflow-y-auto)::-webkit-scrollbar-thumb:hover,
+:is([data-testid="conversation-list-sidebar"], [data-sidebar-scroll-container="true"], [role="navigation"] .overflow-y-auto)::-webkit-scrollbar-thumb:active {
+    background-color: rgba(255, 255, 255, 0.42) !important;
+    background: rgba(255, 255, 255, 0.42) !important;
+    border: 1px solid transparent !important;
+    background-clip: content-box !important;
+}
+
+/* 将左侧边栏分屏拖拽手柄热区向右对齐至主内容区内嵌缝隙侧（0 ~ 7px），不再向左侵入侧边栏吃掉 4px 滚动条热区 */
+[data-testid="sidebar-sash"][data-sash-handle] {
+    left: 0px !important;
+    width: 7px !important;
+}
+
+[data-testid="sidebar-sash"][data-sash-handle]::before {
+    left: 0px !important;
+}
+
+/* 将分屏线悬停时的主内容区全高伪元素 clip-path 动态裁剪降级为纯 GPU opacity 过渡，消除擦碰滚动条边缘时的合成卡顿 */
+.agy-inset-shell > [data-split-root] > [data-split-sash] ~ * :is(
+    .agy-sheet[data-sheet-inset] [data-main-content-body],
+    [data-split-panes] .agy-sheet[data-sheet-inset] [data-tiling-pane][data-edge-left],
+    .agy-sheet[data-side-panel-maximized] [data-side-panel-body]
+)::before {
+    width: var(--sash-trace-width, 6px) !important;
+    right: auto !important;
+    clip-path: none !important;
+    transition: opacity 100ms ease-out !important;
+}
+
 /* ================= 14. Markdown 数据表格（Table）与表头透明化：彻底消除黑底，呈现精致微光 ================= */
 /*
  * 解决对话正文 Markdown 表格表头 thead 带有原生深黑背景（bg-muted/50 生成 oklab 深色），
@@ -1917,14 +2003,11 @@ div.w-full.flex.flex-col.gap-2 div.px-2 a:hover svg {
  * 整体纯透明通透，表头带柔和浅白微光底，边框精致纤细，与通透森林壁纸完美融合。
  */
 
-/* 1. 表格外层容器、吸顶条与滚动区域纯透明 */
-div[data-testid="conversation-view"] .md-table-bleed,
-div[data-testid="conversation-view"] .md-table-host,
-div[data-testid="conversation-view"] .md-table-scroll,
-div[data-testid="conversation-view"] .md-sticky-message-bleed,
-div[data-testid="conversation-view"] div:has(> table),
-.md-table-bleed .md-sticky-message-bleed::before,
-.md-table-bleed .md-sticky-message-bleed::after {
+/* 1. 表格外层容器、吸顶条与滚动区域纯透明（同步适配 v2.36.0 .agy-md-table 与右侧面板 Markdown 制品预览） */
+:is(div[data-testid="conversation-view"], [data-side-panel-body], [data-aux-pane-open]) .md-table-bleed,
+:is(div[data-testid="conversation-view"], [data-side-panel-body], [data-aux-pane-open]) .md-table-host,
+:is(div[data-testid="conversation-view"], [data-side-panel-body], [data-aux-pane-open]) .md-table-scroll,
+div[data-testid="conversation-view"] div:has(> table) {
     background-color: transparent !important;
     background: transparent !important;
     backdrop-filter: none !important;
@@ -1933,13 +2016,19 @@ div[data-testid="conversation-view"] div:has(> table),
 }
 
 /* 2. 表格整体单层外框与圆角规范（彻底消除父 div 与子 table 双层边框叠粗重影，统一 12px 圆角） */
+.agy-md-table,
+.md-table-frame,
 div[data-testid="conversation-view"] div:has(> table) {
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 12px !important;
     background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
     overflow: hidden !important;
 }
 
+table.md-table-el,
+.agy-md-table table,
 div[data-testid="conversation-view"] table {
     background-color: transparent !important;
     background: transparent !important;
@@ -1958,6 +2047,9 @@ div[data-testid="conversation-view"] table:not(div > table) {
 }
 
 /* 3. 表头 thead 彻底消除深黑底色 (bg-muted/50) */
+.agy-md-table thead,
+.agy-md-table thead tr,
+.agy-md-table [class*="bg-muted/50"],
 div[data-testid="conversation-view"] thead,
 div[data-testid="conversation-view"] thead tr,
 div[data-testid="conversation-view"] [class*="bg-muted/50"] {
@@ -1966,6 +2058,8 @@ div[data-testid="conversation-view"] [class*="bg-muted/50"] {
 }
 
 /* 4. 表头单元格 th：与代码块顶栏保持统一的极淡微光与 1px 底部分割线 */
+.agy-md-table thead th,
+.agy-md-table th,
 div[data-testid="conversation-view"] thead th,
 div[data-testid="conversation-view"] th {
     background-color: rgba(255, 255, 255, 0.04) !important;
@@ -1977,12 +2071,17 @@ div[data-testid="conversation-view"] th {
 }
 
 /* 最后一个表头单元格移除右边框 */
+.agy-md-table thead th:last-child,
+.agy-md-table th:last-child,
 div[data-testid="conversation-view"] thead th:last-child,
 div[data-testid="conversation-view"] th:last-child {
     border-right: none !important;
 }
 
 /* 5. 数据行 td 与 tbody 样式 */
+.agy-md-table tbody,
+.agy-md-table tbody tr,
+.agy-md-table td,
 div[data-testid="conversation-view"] tbody,
 div[data-testid="conversation-view"] tbody tr,
 div[data-testid="conversation-view"] td {
@@ -1993,20 +2092,26 @@ div[data-testid="conversation-view"] td {
     color: rgba(255, 255, 255, 0.90) !important;
 }
 
+.agy-md-table td:last-child,
 div[data-testid="conversation-view"] td:last-child {
     border-right: none !important;
 }
 
+.agy-md-table tbody tr:last-child td,
 div[data-testid="conversation-view"] tbody tr:last-child td {
     border-bottom: none !important;
 }
 
 /* 6. 表格行悬停微光效果：覆盖原生 hover:bg-muted/50，呈现柔和浅白反馈 */
+.agy-md-table tbody tr:hover,
+.agy-md-table table tr:hover,
 div[data-testid="conversation-view"] tbody tr:hover,
 div[data-testid="conversation-view"] table tr:hover {
     background-color: rgba(255, 255, 255, 0.06) !important;
 }
 
+.agy-md-table thead tr:hover th,
+.agy-md-table th:hover,
 div[data-testid="conversation-view"] thead tr:hover th,
 div[data-testid="conversation-view"] th:hover {
     background-color: rgba(255, 255, 255, 0.12) !important;
@@ -2020,12 +2125,12 @@ div[data-testid="conversation-view"] th:hover {
  * 3. 悬停细腻白色微光：选项条目平时纯透明，鼠标悬停或键盘高亮呈现柔和白色半透明微光与高透细边框。
  */
 
-/* 1. Radix Popper 与 Base UI 外层定位容器（Positioner）及输入框上浮容器：
+/* 1. Base UI / Floating UI 外层定位容器（Positioner）及输入框上浮容器：
  * 禁用缩放动画，严防放大镜效应；
  * 定位容器（div[role="presentation"][data-side]）绝不可覆盖 transform / background / overflow，
  * 以便完整保留 Floating UI 的内联 style="transform: translate(Xpx, Ypx)" 坐标并允许二级子菜单向外展开！
  */
-[data-radix-popper-content-wrapper],
+[data-base-ui-portal],
 div[role="presentation"][data-side],
 [data-portal],
 [data-testid="agent-input-box"] div[class*="bottom-full"],
@@ -2104,6 +2209,8 @@ div[data-side][class*="shadow"]:not([role="presentation"]),
 [data-testid*="slash-menu"],
 [data-testid*="command-menu"],
 #typeahead-menu,
+[data-base-ui-portal] div[role="menu"],
+[data-base-ui-portal] div[role="listbox"]:not([data-testid="side-panel-new-tab-view"] *),
 div[data-portal] div[role="menu"],
 div[data-portal] div[role="listbox"] {
     background-color: rgba(13, 21, 18, 0.82) !important;
@@ -2564,8 +2671,7 @@ div.group\/resource-card,
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
-[class*="group/resource-card"]:hover,
-[class*="group/resource-card"]:has(button:hover) {
+[class*="group/resource-card"]:hover {
     background: rgba(255, 255, 255, 0.05) !important;
     background-color: rgba(255, 255, 255, 0.05) !important;
     border: none !important;
@@ -2573,13 +2679,13 @@ div.group\/resource-card,
     border-color: transparent !important;
 }
 
-/* ================= 19. Antigravity v2.30.0 Onyx 新架构与新增组件深度适配 ================= */
+/* ================= 19. Antigravity v2.30.0~v2.36.0 统一 agy-theme 架构与新增组件深度适配 ================= */
 /*
- * 针对 v2.30.0 引入的 data-agy-theme / data-newux-theme="onyx" 主题架构及重构后的 DOM 结构：
+ * 针对 data-agy-theme 主题架构（v2.36.0 已合并原 Onyx 引擎并移除 data-newux-theme 属性）及重构后的 DOM 结构：
  * 1. 新版内嵌外壳（.agy-shell / .agy-inset-shell / .agy-sheet / [data-main-content-body] / [data-tiling-pane]）全面透明化，清除首页光晕与分屏外框遮罩；
  * 2. 新版双层主输入框（.surface-composer > .surface-composer-card）消除 #0D0D11 4px 粗黑外框与 #15151A 实心内胆，恢复通透毛玻璃；
- * 3. 新版用户提问气泡（.agy-user-bubble-frame > .agy-user-bubble）与右上角操作栏（.user-input-buttons-container）清除实心底色与 25px 黑色浓影；
- * 4. 新版侧边栏会话行（.agy-sidebar-row）选中态与右侧操作按钮渐变遮罩（.agy-row-actions::before / .agy-status-overflow）去黑块；
+ * 3. 新版用户提问气泡（.agy-user-bubble-frame > .agy-user-bubble）与右上角悬浮操作栏（bubble-floating-actions）清除实心底色与黑色浓影；
+ * 4. 新版侧边栏会话行（.agy-sidebar-row）选中态、右侧操作与快捷键遮罩（.agy-row-actions::before / .agy-row-shortcut-badge::before / .agy-status-overflow）去黑块；
  * 5. 新版对话接管确认卡片（.agy-takeover-card）、回到底部按钮（.agy-scroll-bottom）与胶囊切换组（[data-slot="toggle-group"]）通透微光化。
  */
 
@@ -2590,6 +2696,7 @@ body[data-agy-theme] .agy-sheet,
 body[data-agy-home-glow] .agy-sheet:has(.agy-home),
 body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-main-content-body],
 body[data-agy-theme] .agy-inset-shell [data-side-panel-body],
+body[data-agy-theme] .agy-sheet[data-side-panel-maximized] [data-side-panel-body],
 body[data-agy-theme] [data-split-panes] .agy-sheet[data-sheet-inset] [data-tiling-pane],
 body[data-agy-theme] .agy-inset-shell [data-testid="bottom-terminal-panel"],
 body[data-agy-theme] .agy-inset-shell [data-splitter-band]::after,
@@ -2607,18 +2714,19 @@ body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-splitter-band]::after,
 /* 清除分屏窗格与内嵌卡片边缘伪元素外扩的 var(--shell-canvas) 实心遮罩阴影，仅保留柔和微光细边 */
 body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-main-content-body]::after,
 body[data-agy-theme] .agy-inset-shell [data-side-panel-body]::after,
+body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-hoisted-slot-rim="side"],
 body[data-agy-theme] [data-split-panes] .agy-sheet[data-sheet-inset] [data-tiling-pane]::after,
 body[data-agy-theme] .agy-inset-shell [data-testid="bottom-terminal-panel"]::after {
     box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10) !important;
 }
 
-/* 19.2 新版双层主输入框（.surface-composer > .surface-composer-card）毛玻璃融合与消除 4px 粗黑外框 */
-body[data-agy-theme] .surface-composer,
-body[data-agy-theme][data-newux-theme="onyx"].dark .surface-composer,
-body[data-agy-theme][data-newux-theme="onyx"].light .surface-composer,
+/* 19.2 新版双层主输入框（.surface-composer > .surface-composer-card，排除最大化面板 Floating Composer 浮层）毛玻璃融合与消除 4px 粗黑外框 */
+body[data-agy-theme] .surface-composer:not(.agy-floating-composer-pill):not(.agy-floating-composer-expanded .surface-composer),
+body[data-agy-theme].dark .surface-composer:not(.agy-floating-composer-pill):not(.agy-floating-composer-expanded .surface-composer),
+body[data-agy-theme].light .surface-composer:not(.agy-floating-composer-pill):not(.agy-floating-composer-expanded .surface-composer),
 #antigravity\.agentSidePanelInputBox.surface-composer,
-[data-testid="agent-input-box"] .surface-composer,
-.surface-composer.bg-card-border {
+[data-testid="agent-input-box"]:not(.agy-floating-composer-expanded *) .surface-composer,
+.surface-composer.bg-card-border:not(.agy-floating-composer-pill):not(.agy-floating-composer-expanded .surface-composer) {
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 16px !important;
     backdrop-filter: blur(16px) saturate(130%) !important;
@@ -2630,16 +2738,16 @@ body[data-agy-theme][data-newux-theme="onyx"].light .surface-composer,
     overflow: visible !important;
 }
 
-body[data-agy-theme] .surface-composer:focus-within,
-body[data-agy-theme][data-newux-theme="onyx"].dark .surface-composer:focus-within,
+body[data-agy-theme] .surface-composer:not(.agy-floating-composer-pill):not(.agy-floating-composer-expanded .surface-composer):focus-within,
+body[data-agy-theme].dark .surface-composer:not(.agy-floating-composer-pill):not(.agy-floating-composer-expanded .surface-composer):focus-within,
 #antigravity\.agentSidePanelInputBox.surface-composer:focus-within {
     border-color: rgba(255, 255, 255, 0.26) !important;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.26), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12) !important;
 }
 
 body[data-agy-theme] .surface-composer-card,
-body[data-agy-theme][data-newux-theme="onyx"].dark .surface-composer-card,
-body[data-agy-theme][data-newux-theme="onyx"].light .surface-composer-card,
+body[data-agy-theme].dark .surface-composer-card,
+body[data-agy-theme].light .surface-composer-card,
 [data-testid="agent-input-box"] .surface-composer-card,
 .surface-composer > .surface-composer-card {
     background-color: transparent !important;
@@ -2676,7 +2784,7 @@ body[data-agy-theme][data-newux-theme="onyx"].light .surface-composer-card,
 
 /* 19.3 新版用户消息气泡（.agy-user-bubble-frame > .agy-user-bubble）与右上角悬浮操作栏去黑影 */
 body[data-agy-theme] .agy-user-bubble-frame,
-body[data-agy-theme][data-newux-theme] .agy-user-bubble-frame,
+body[data-agy-theme].dark .agy-user-bubble-frame,
 .agy-user-bubble-frame {
     background-color: rgba(13, 21, 18, 0.22) !important;
     background: rgba(13, 21, 18, 0.22) !important;
@@ -2689,7 +2797,7 @@ body[data-agy-theme][data-newux-theme] .agy-user-bubble-frame,
 }
 
 body[data-agy-theme] .agy-user-bubble,
-body[data-agy-theme][data-newux-theme] .agy-user-bubble,
+body[data-agy-theme].dark .agy-user-bubble,
 [data-testid="user-message-bubble"].agy-user-bubble,
 .agy-user-bubble {
     background-color: transparent !important;
@@ -2702,29 +2810,28 @@ body[data-agy-theme][data-newux-theme] .agy-user-bubble,
 }
 
 body[data-agy-theme] .agy-user-bubble-header,
-body[data-agy-theme][data-newux-theme] .agy-user-bubble-header,
+body[data-agy-theme].dark .agy-user-bubble-header,
 .agy-user-bubble-header {
     background-color: rgba(255, 255, 255, 0.08) !important;
     background: rgba(255, 255, 255, 0.08) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
+[data-testid="bubble-floating-actions"] .surface-opaque,
 body[data-agy-theme] .agy-user-bubble .user-input-buttons-container,
-body[data-agy-theme][data-newux-theme] .agy-user-bubble .user-input-buttons-container,
-body[data-agy-theme] .agy-user-bubble-card .user-input-buttons-container,
-body[data-agy-theme][data-newux-theme] .agy-user-bubble-card .user-input-buttons-container,
-body[data-agy-theme] .user-input-buttons-shadow,
 .user-input-buttons-container,
 .user-input-buttons-shadow {
-    background-color: rgba(18, 28, 24, 0.45) !important;
-    background: rgba(18, 28, 24, 0.45) !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    box-shadow: none !important;
+    background-color: rgba(18, 28, 24, 0.65) !important;
+    background: rgba(18, 28, 24, 0.65) !important;
+    backdrop-filter: blur(14px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22) !important;
 }
 
-/* 19.4 新版侧边栏会话行（.agy-sidebar-row）选中态与右侧操作按钮渐变遮罩清理 */
+/* 19.4 新版侧边栏会话行（.agy-sidebar-row）选中态、右侧操作与快捷键徽章渐变遮罩清理 */
 body[data-agy-theme] .agy-sidebar-row:not([data-selected="true"]):not(:hover),
-body[data-agy-theme][data-newux-theme="onyx"].dark .agy-sidebar-row:not([data-selected="true"]):not(:hover),
+body[data-agy-theme].dark .agy-sidebar-row:not([data-selected="true"]):not(:hover),
 .agy-sidebar-row:not([data-selected="true"]):not(:hover) {
     background-color: transparent !important;
     background: transparent !important;
@@ -2732,7 +2839,7 @@ body[data-agy-theme][data-newux-theme="onyx"].dark .agy-sidebar-row:not([data-se
 }
 
 body[data-agy-theme] .agy-sidebar-row:hover:not([data-selected="true"]),
-body[data-agy-theme][data-newux-theme="onyx"].dark .agy-sidebar-row:hover:not([data-selected="true"]),
+body[data-agy-theme].dark .agy-sidebar-row:hover:not([data-selected="true"]),
 .agy-sidebar-row:hover:not([data-selected="true"]) {
     background-color: rgba(255, 255, 255, 0.08) !important;
     background: rgba(255, 255, 255, 0.08) !important;
@@ -2741,9 +2848,9 @@ body[data-agy-theme][data-newux-theme="onyx"].dark .agy-sidebar-row:hover:not([d
 }
 
 body[data-agy-theme] .agy-sidebar-row[data-selected="true"],
-body[data-agy-theme][data-newux-theme="onyx"].dark .agy-sidebar-row[data-selected="true"],
+body[data-agy-theme].dark .agy-sidebar-row[data-selected="true"],
 body[data-agy-theme] .agy-sidebar-row[data-selected="true"]:hover,
-body[data-agy-theme][data-newux-theme="onyx"].dark .agy-sidebar-row[data-selected="true"]:hover,
+body[data-agy-theme].dark .agy-sidebar-row[data-selected="true"]:hover,
 .agy-sidebar-row[data-selected="true"] {
     background-color: rgba(52, 211, 153, 0.16) !important;
     background: rgba(52, 211, 153, 0.16) !important;
@@ -2756,15 +2863,38 @@ body[data-agy-theme] .agy-row-actions,
 body[data-agy-theme] .agy-row-actions::before,
 body[data-agy-theme] .agy-sidebar-row .agy-row-actions,
 body[data-agy-theme] .agy-sidebar-row .agy-row-actions::before,
-body[data-agy-theme] [data-testid="conversation-row-history"] .agy-row-actions,
-body[data-agy-theme] [data-testid="conversation-row-history"] .agy-row-actions::before,
+body[data-agy-theme] .agy-row-shortcut-badge,
+body[data-agy-theme] .agy-row-shortcut-badge::before,
+body[data-agy-theme] .agy-sidebar-row .agy-row-shortcut-badge,
+body[data-agy-theme] .agy-sidebar-row .agy-row-shortcut-badge::before,
 .agy-row-actions,
-.agy-row-actions::before {
+.agy-row-actions::before,
+.agy-row-shortcut-badge,
+.agy-row-shortcut-badge::before {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
+    box-shadow: none !important;
+}
+
+/* 防止 v2.36.0 新增 .agy-sidebar-raised 常驻按钮误继承翠绿色 --onyx-selected，统一为清透微光 */
+body[data-agy-theme] .agy-sidebar-raised,
+body[data-agy-theme].dark .agy-sidebar-raised,
+.agy-sidebar-raised {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+}
+
+body[data-agy-theme] .agy-sidebar-raised:hover,
+body[data-agy-theme].dark .agy-sidebar-raised:hover,
+.agy-sidebar-raised:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
     box-shadow: none !important;
 }
 
@@ -2778,7 +2908,7 @@ body[data-agy-theme] .agy-status-overflow,
 
 /* 19.5 新版对话流接管确认卡片（.agy-takeover-card）、浮层玻璃面板与切换按钮组适配 */
 body[data-agy-theme] .agy-takeover-frame,
-body[data-agy-theme][data-newux-theme] .agy-takeover-frame,
+body[data-agy-theme].dark .agy-takeover-frame,
 .agy-takeover-frame {
     background-color: rgba(13, 21, 18, 0.28) !important;
     background: rgba(13, 21, 18, 0.28) !important;
@@ -2790,7 +2920,7 @@ body[data-agy-theme][data-newux-theme] .agy-takeover-frame,
 }
 
 body[data-agy-theme] .agy-takeover-card,
-body[data-agy-theme][data-newux-theme] .agy-takeover-card,
+body[data-agy-theme].dark .agy-takeover-card,
 .agy-takeover-card {
     background-color: transparent !important;
     background: transparent !important;
@@ -2837,13 +2967,13 @@ body[data-agy-theme] .agy-scroll-bottom:hover,
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
 }
 
-body[data-agy-theme][data-newux-theme="onyx"].dark [data-slot="toggle-group"],
+body[data-agy-theme].dark [data-slot="toggle-group"],
 [data-slot="toggle-group"] {
     background-color: rgba(255, 255, 255, 0.08) !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-body[data-agy-theme][data-newux-theme="onyx"].dark [data-slot="toggle-group"] > button[data-pressed],
+body[data-agy-theme].dark [data-slot="toggle-group"] > button[data-pressed],
 [data-slot="toggle-group"] > button[data-pressed] {
     background-color: rgba(255, 255, 255, 0.18) !important;
     box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14) !important;
@@ -2903,9 +3033,10 @@ body[data-agy-theme] .agy-toast.surface-glass,
 body[data-agy-theme] .surface-glass:not(.surface-composer-card):not(.agy-overlay):not(.compact-tooltip):not(.agy-selection-pill) {
     background-color: rgba(16, 24, 21, 0.82) !important;
     background: rgba(16, 24, 21, 0.82) !important;
-    backdrop-filter: blur(24px) saturate(155%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
     border-color: rgba(255, 255, 255, 0.16) !important;
+    contain: layout style !important;
 }
 
 body[data-agy-theme] .compact-tooltip.surface-glass,
@@ -3018,6 +3149,138 @@ body[data-agy-theme] [data-testid="cos-canvas-label"],
     --sdk-sidebar-bg: rgba(14, 22, 19, 0.56) !important;
     --sdk-border-color: rgba(255, 255, 255, 0.14) !important;
 }
+
+/* ================= 19.8 v2.36.0 新增组件深度适配（Floating Composer、Voice Dock、会话搜索栏与窗口控制按钮） ================= */
+/*
+ * 1. 最大化侧边面板底部悬浮输入框（.agy-floating-composer-pill / .agy-floating-composer-expanded）：
+ *    针对其悬浮于密集代码/文档内容上方的场景，采用 0.76~0.78 深色森林毛玻璃阻隔底层文字穿透混叠，
+ *    还原胶囊态原生 22px 全圆润造型（带顶部状态抽屉时为 18px），并遵循单层外框 + 一线分割规范。
+ */
+body[data-agy-theme] .agy-floating-composer-pill.surface-composer,
+body[data-agy-theme].dark .agy-floating-composer-pill.surface-composer,
+.agy-floating-composer-pill.surface-composer {
+    background-color: rgba(15, 24, 20, 0.76) !important;
+    background: rgba(15, 24, 20, 0.76) !important;
+    backdrop-filter: blur(22px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32) !important;
+    contain: style !important;
+    overflow: hidden !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, border-radius 0.18s ease !important;
+}
+
+body[data-agy-theme] .agy-floating-composer-pill.surface-composer[data-has-status="true"],
+body[data-agy-theme].dark .agy-floating-composer-pill.surface-composer[data-has-status="true"],
+.agy-floating-composer-pill.surface-composer[data-has-status="true"] {
+    border-radius: 18px !important;
+}
+
+body[data-agy-theme] .agy-floating-composer-pill.surface-composer:hover,
+.agy-floating-composer-pill.surface-composer:hover {
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38) !important;
+}
+
+.agy-floating-composer-shelf-wrap[data-open="true"] {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.agy-floating-composer-status {
+    color: rgba(255, 255, 255, 0.88) !important;
+    background: transparent !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.agy-floating-composer-status:hover,
+.agy-floating-composer-status:focus-visible {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+body[data-agy-theme] .agy-floating-composer-expanded .surface-composer,
+body[data-agy-theme].dark .agy-floating-composer-expanded .surface-composer,
+.agy-floating-composer-expanded .surface-composer {
+    background-color: rgba(15, 24, 20, 0.78) !important;
+    background: rgba(15, 24, 20, 0.78) !important;
+    backdrop-filter: blur(24px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.38) !important;
+    contain: style !important;
+    overflow: visible !important;
+}
+
+body[data-agy-theme] .agy-floating-composer-expanded .surface-composer:focus-within,
+body[data-agy-theme].dark .agy-floating-composer-expanded .surface-composer:focus-within,
+.agy-floating-composer-expanded .surface-composer:focus-within {
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 16px 46px rgba(0, 0, 0, 0.42), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 2. 可拖拽实时语音悬浮停靠窗（voice-dock）与语音通话上下文摘要卡（voice-transcript-card） */
+[data-testid="voice-dock"] > div[class*="backdrop-blur"],
+[data-testid="voice-dock-composer"] > div {
+    background-color: rgba(15, 24, 20, 0.78) !important;
+    background: rgba(15, 24, 20, 0.78) !important;
+    backdrop-filter: blur(22px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32) !important;
+}
+
+[data-testid="voice-transcript-card"]:hover {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+/* 3. 会话内历史消息全文搜索栏（agent-remote-session-search）清透微光适配 */
+[data-testid="agent-remote-session-search"] {
+    background-color: rgba(13, 21, 18, 0.48) !important;
+    background: rgba(13, 21, 18, 0.48) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-testid="agent-remote-session-search-input"] {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+}
+
+[data-testid="agent-remote-session-search-input"]:focus {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* 4. 自绘窗口控制按钮（custom-window-controls）前瞻透明与悬停兼容 */
+[data-testid="custom-window-controls"] {
+    background: transparent !important;
+}
+
+[data-testid="window-control-minimize"],
+[data-testid="window-control-maximize"],
+[data-testid="window-control-close"] {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-testid="window-control-minimize"]:hover,
+[data-testid="window-control-maximize"]:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+[data-testid="window-control-close"]:hover {
+    background-color: #e81123 !important;
+    color: #ffffff !important;
+}
+
 
 
 
