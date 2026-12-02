@@ -1244,7 +1244,40 @@
     'Next (newer) match (Enter)': '下一处（更新）匹配 (Enter)',
     'Close search': '关闭搜索',
     'Close search (Esc)': '关闭搜索 (Esc)',
-    'Load older': '加载更早消息'
+    'Load older': '加载更早消息',
+
+    // ==================== v2.37.0 新增：模型套餐分组页脚 / 表情反应胶囊 / 引用回复 / 连接器浏览 / 对话式远程自动化 ====================
+    'Antigravity Starter Quota': 'Antigravity 初始配额',
+    'Starter Quota': '初始配额',
+    'Higher limits on AI Pro': '升级 AI Pro 解锁更高额度',
+    'Higher limits on AI Ultra': '升级 AI Ultra 解锁更高额度',
+    'Upgrade for highest rate limits': '升级以获取最高速率配额',
+    'Upgrade to AI Ultra': '升级至 AI Ultra',
+    'Start paid Pro for Argon & Neon': '开通付费 Pro 解锁 Argon 与 Neon',
+    ' (opens in your browser)': '（在浏览器中打开）',
+    'Browse Connectors': '浏览连接器',
+    'Loading connectors\u2026': '正在加载连接器...',
+    'Add & apply': '添加并应用',
+    'Enable & apply': '启用并应用',
+    'From settings': '来自设置',
+    'Copy thread link': '复制消息串链接',
+    'Copied thread link': '已复制消息串链接',
+    'Thread link copied': '消息串链接已复制',
+    'Quoted message': '引用的消息',
+    'Remove your reaction': '移除你的表情回应',
+    'Open conversation': '打开对话',
+    'Thinking\u2026': '思考中...',
+    'Thinking...': '思考中...',
+    'Set up remote automation in chat': '在对话中配置远程自动化任务',
+    'Set up in chat': '在对话中配置',
+    'Edit in chat': '在对话中编辑',
+    'Describe what should run and when \u2014 the agent will ask any follow-up questions and configure the schedule for you.': '描述需要执行的任务与运行时间 \u2014 智能体会追问补充细节并自动为您完成定时配置。',
+    'Run a prompt on a schedule, like a morning summary of yesterday\'s changes. Runs show up here.': '按计划定期运行提示词（例如每天早晨汇总昨日代码变更），运行记录将在此展示。',
+    'Sign-in is currently unavailable.': '当前暂时无法登录。',
+    'Sandbox is not running': '沙盒环境未运行',
+    'Server-Sent Events are not supported in sandbox preview': '沙盒预览暂不支持 Server-Sent Events (SSE)',
+    'Too many queued sandbox preview requests': '排队的沙盒预览请求过多',
+    'Type a message to send': '输入要发送的消息'
   };
 
   /**
@@ -1276,8 +1309,8 @@
   };
 
   /**
-   * 设置弹窗（.settings-modal-container）内专属词典：收录 Default / Type / Email 等语义宽泛的短词与被拆分的句子片段，
-   * 仅在设置弹窗内生效，避免误伤对话正文等其它区域
+   * 设置弹窗（.settings-modal-container）与菜单/浮层内专属词典：收录 Default / Type / Email 等语义宽泛的短词与被拆分的句子片段，
+   * 仅在设置弹窗、菜单、浮层及候选列表内生效，避免误伤对话正文等其它区域
    * @type {Record<string, string>}
    */
   const SETTINGS_MODAL_DICTIONARY = {
@@ -1333,7 +1366,11 @@
     'High': '高',
     'Extra': '超高',
     'Extra High': '超高',
-    'Max': '最高'
+    'Max': '最高',
+    'Usage': '用量',
+    'Manage': '管理',
+    'Agents': '智能体',
+    'People': '成员'
   };
 
   /**
@@ -1647,6 +1684,64 @@
     {
       pattern: /^(\d+\+?)\s+match(?:es)?$/,
       replacement: '$1 处匹配'
+    },
+
+    // === v2.37.0 动态模板正则匹配 ===
+    {
+      pattern: /^Thinking for (\d+)s(?:\u2026|\.\.\.)?$/,
+      replacement: '已思考 $1 秒...'
+    },
+    {
+      pattern: /^React with (.+)$/,
+      replacement: '使用 $1 回应'
+    },
+    {
+      pattern: /^(.+) reacted with (.+)$/,
+      replacement: '$1 回应了 $2'
+    },
+    {
+      pattern: /^and (\d+) others?$/,
+      replacement: '及其他 $1 人'
+    },
+    {
+      pattern: /^(\d+) (?:person|people)$/,
+      replacement: '$1 人'
+    },
+    {
+      pattern: /^Add & apply (.+)$/,
+      replacement: '添加并应用 $1'
+    },
+    {
+      pattern: /^Enable & apply (.+)$/,
+      replacement: '启用并应用 $1'
+    },
+    {
+      pattern: /^Enabling (.+?)(?:\u2026|\.\.\.)?$/,
+      replacement: '正在启用 $1...'
+    },
+    {
+      pattern: /^Edit (.+) in chat$/,
+      replacement: '在对话中编辑 $1'
+    },
+    {
+      pattern: /^Run (.+) now$/,
+      replacement: '立即运行 $1'
+    },
+    {
+      pattern: /^Retry loading sign-in for (.+)$/,
+      replacement: '重试加载 $1 的登录状态'
+    },
+    {
+      pattern: /^Couldn['\u2019]t fetch the (.+)['\u2019]s title\.$/,
+      replacement: '无法获取该 $1 的标题。'
+    },
+    {
+      pattern: /^Timed out fetching the (.+)['\u2019]s title\.$/,
+      replacement: '获取该 $1 的标题超时。'
+    },
+    {
+      pattern: /^You don['\u2019]t have access to this (.+), so its title couldn['\u2019]t be added\.$/,
+      replacement: '您无权访问此 $1，因此无法附加其标题。'
     }
   ];
 
@@ -1731,7 +1826,7 @@
     const screen = element.getAttribute ? element.getAttribute('data-bettergravity-screen') : null;
     if (screen === 'Plugins') return PLUGINS_SCREEN_DICTIONARY;
     if (screen === 'Themes') return THEMES_SCREEN_DICTIONARY;
-    if (element.matches && (element.matches('.settings-modal-container') || element.matches('[role="dialog"]') || element.matches('[role="menu"]') || element.matches('.agy-overlay'))) {
+    if (element.matches && (element.matches('.settings-modal-container') || element.matches('[role="dialog"]') || element.matches('[role="menu"]') || element.matches('[role="listbox"]') || element.matches('.agy-overlay'))) {
       return SETTINGS_MODAL_DICTIONARY;
     }
     return currentDict;
@@ -1759,7 +1854,7 @@
       if (el.closest('[data-bettergravity-screen="Themes"]')) {
         return THEMES_SCREEN_DICTIONARY;
       }
-      if (el.closest('.settings-modal-container') || el.closest('[role="dialog"]') || el.closest('[role="menu"]') || el.closest('.agy-overlay')) {
+      if (el.closest('.settings-modal-container') || el.closest('[role="dialog"]') || el.closest('[role="menu"]') || el.closest('[role="listbox"]') || el.closest('.agy-overlay')) {
         return SETTINGS_MODAL_DICTIONARY;
       }
       return null;
@@ -2957,7 +3052,7 @@
 
   // 执行启动并注册清理回调
   if (typeof plugin !== 'undefined' && plugin && typeof plugin.onDispose === 'function') {
-    plugin.log?.info('正在启动 Antigravity 2.0 深度简体中文汉化插件 (v1.4 - 适配 Antigravity 2.36.0)...');
+    plugin.log?.info('正在启动 Antigravity 2.0 深度简体中文汉化插件 (v1.5 - 适配 Antigravity 2.37.0)...');
     const observer = initLocalization();
 
     // 启动高可靠窗口控制条透明化保活

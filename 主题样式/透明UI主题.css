@@ -1,11 +1,11 @@
 /**
  * @name        透明UI主题
- * @description 基于 wallhaven 晨雾松林丁达尔光壁纸定制的高级透明主题 (v2.36.0 悬浮输入框与浏览器镂空全栈适配版)
+ * @description 基于 wallhaven 晨雾松林丁达尔光壁纸定制的高级透明主题 (v2.37.0 表情互动胶囊、模型套餐分组与全栈镂空适配版)
  * @author      Antigravity Assistant
- * @version     2.36.0
+ * @version     2.37.0
  */
 
-/* ================= 1. 变量与纯黑容器全面穿透 (含 v2.36.0 统一 agy-theme 主题引擎适配) ================= */
+/* ================= 1. 变量与纯黑容器全面穿透 (含 v2.36.0/v2.37.0 统一 agy-theme 主题引擎适配) ================= */
 :root,
 html,
 body,
@@ -36,6 +36,16 @@ body[data-agy-theme].light {
     --onyx-raised: transparent !important;
     --onyx-selected: rgba(52, 211, 153, 0.16) !important;
     --onyx-key: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* v2.37.0 新增 .dark .agy-shell 局部 --shell-canvas: #000 变量覆写兜底，阻断子容器局部变量遮蔽继承 */
+.agy-shell,
+.agy-inset-shell,
+.dark .agy-shell,
+.dark .agy-inset-shell,
+body[data-agy-theme] .agy-shell,
+body[data-agy-theme] .agy-inset-shell {
+    --shell-canvas: transparent !important;
 }
 
 .h-screen.w-screen,
@@ -3281,6 +3291,131 @@ body[data-agy-theme].dark .agy-floating-composer-expanded .surface-composer:focu
     color: #ffffff !important;
 }
 
+/* ================= 19.9 v2.37.0 新增组件深度适配（表情反应胶囊、模型套餐分组页脚、实时思考折叠条与对比度遮罩兜底） ================= */
+/*
+ * 1. 会话消息表情反应胶囊（ReactionBadge: .group/reaction-badge）与反应详情浮层（session-reaction-details）：
+ *    原生使用 bg-card（在透明主题下全透无边界）且内部悬停子层使用 bg-secondary/80（#272727 实心灰块）；
+ *    统一重塑为单层柔白微光胶囊，已点选态（data-selected="true"）采用森系翠绿微光，并消除内层套娃底色。
+ */
+.group\/reaction-badge,
+span.rounded-full.bg-card[data-delivered] {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    transition: background-color 0.16s ease, border-color 0.16s ease !important;
+}
 
+.group\/reaction-badge:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.26) !important;
+}
 
+.group\/reaction-badge[data-selected="true"],
+span.rounded-full.bg-card[data-selected="true"] {
+    background-color: rgba(52, 211, 153, 0.16) !important;
+    background: rgba(52, 211, 153, 0.16) !important;
+    border-color: rgba(52, 211, 153, 0.36) !important;
+}
+
+.group\/reaction-badge[data-selected="true"]:hover {
+    background-color: rgba(52, 211, 153, 0.24) !important;
+    background: rgba(52, 211, 153, 0.24) !important;
+    border-color: rgba(52, 211, 153, 0.48) !important;
+}
+
+.group\/reaction-badge:hover .group-hover\/reaction-badge\:bg-secondary\/80,
+.group\/reaction-badge:hover .group-hover\/reaction-badge\:bg-primary\/15 {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+[data-testid="session-reaction-details-count"].bg-secondary {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: rgba(255, 255, 255, 0.90) !important;
+}
+
+[data-testid="session-reaction-reactor-row"]:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-testid="session-reaction-details-toggle"]:not(.text-error):hover,
+[data-testid="session-reaction-details-toggle"]:not(.text-error):focus-visible {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+}
+
+/*
+ * 2. 模型选择器底部套餐方案页脚（model-selector-plan-footer）与吸底升级横幅（div.sticky.bottom-0 > div.bg-secondary）：
+ *    将实心 #272727 升级提示块替换为清透森林磨砂底栏，防止长菜单滚动时底部穿透混字，同时杜绝突兀黑灰块。
+ */
+[data-testid="model-selector-plan-footer"] {
+    background-color: transparent !important;
+    border-radius: 8px !important;
+    transition: background-color 0.15s ease !important;
+}
+
+[data-testid="model-selector-plan-footer"]:hover,
+[data-testid="model-selector-plan-footer"][data-highlighted] {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+:is(div[role="menu"], div[data-radix-menu-content], div[data-side]) div.sticky.bottom-0 {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+:is(div[role="menu"], div[data-radix-menu-content], div[data-side]) div.sticky.bottom-0 > div.bg-secondary {
+    background-color: rgba(16, 26, 22, 0.72) !important;
+    background: rgba(16, 26, 22, 0.72) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/*
+ * 3. 实时思考状态折叠条（session-live-thinking）、消息引用块（session-message-quote-block）与远程自动化对话引导卡：
+ *    修复 hover:bg-background/60 在 --background 全透明下悬停无反馈的问题，并优化引用块与引导卡微光层次。
+ */
+[data-testid="session-live-thinking"] > button:hover,
+[data-testid="session-live-thinking"] > button:focus-visible {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+[data-testid="session-message-quote-block"] {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    transition: background-color 0.15s ease !important;
+}
+
+button[data-testid="session-message-quote-block"]:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-testid="remote-automation-chat-card"] {
+    background-color: rgba(15, 26, 21, 0.38) !important;
+    background: rgba(15, 26, 21, 0.38) !important;
+    backdrop-filter: blur(14px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+    border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+[data-testid="cloud-trigger-detail-edit-in-chat"].hover\:bg-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+}
+
+/* 4. 官方插件主题壁纸对比度遮罩（data-strong-contrast-veil）强制透明兜底 */
+[data-strong-contrast-veil] {
+    background: transparent !important;
+    background-color: transparent !important;
+}
 
