@@ -1277,7 +1277,117 @@
     'Sandbox is not running': '沙盒环境未运行',
     'Server-Sent Events are not supported in sandbox preview': '沙盒预览暂不支持 Server-Sent Events (SSE)',
     'Too many queued sandbox preview requests': '排队的沙盒预览请求过多',
-    'Type a message to send': '输入要发送的消息'
+    'Type a message to send': '输入要发送的消息',
+    'Configure Branches': '配置分支',
+    'View Branches': '查看分支',
+    'Worktree Branches': '工作树分支',
+    'No matching results': '无匹配结果',
+    'Searching\u2026': '搜索中...',
+    'Searching...': '搜索中...',
+
+    // ==================== v2.38.0 新增：原生 API 密钥 / 储备重置次数 / 工作区信任 / Chrome 登录导入 / 原生桌面操控 / 节日点缀 ====================
+    'API Keys': 'API 密钥',
+    'API key': 'API 密钥',
+    'Gemini API Key': 'Gemini API 密钥',
+    'Gemini API key': 'Gemini API 密钥',
+    'Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.': '添加您的 Google AI Studio 密钥，即可在此电脑的对话中按 API 计费调用 Gemini 模型。',
+    'your Google AI Studio key': '您的 Google AI Studio 密钥',
+    'to use Gemini models at API pricing for chats on this computer.': '以在此电脑的对话中按 API 计费使用 Gemini 模型。',
+    'Manage API Key': '管理 API 密钥',
+    'Get API key': '获取 API 密钥',
+    'Enter API key': '输入 API 密钥',
+    'Show API key': '显示 API 密钥',
+    'Hide API key': '隐藏 API 密钥',
+    'Delete key': '删除密钥',
+    'Saved Gemini API key': '已保存 Gemini API 密钥',
+    'Using your Gemini API key': '正在使用您的 Gemini API 密钥',
+    'API key saved.': 'API 密钥已保存。',
+    'API key deleted.': 'API 密钥已删除。',
+    'API key reset.': 'API 密钥已重置。',
+    'Gemini API key status is unavailable.': 'Gemini API 密钥状态暂不可用。',
+
+    'Banked Resets': '储备重置次数 (Banked Resets)',
+    'Covered by Banked Resets': '支持储备重置',
+    'Refill your Gemini limits to 100%. The soonest-expiring reset is used first.': '将您的 Gemini 配额立即回满至 100%（优先消耗最早到期的重置次数）。',
+    'Use reset': '使用重置',
+    'Use 1 banked reset?': '确认使用 1 次储备重置？',
+    'Reset Gemini usage': '重置 Gemini 用量',
+    'Resetting Gemini usage': '正在重置 Gemini 用量',
+    'Gemini quota restored to 100%!': 'Gemini 配额已恢复至 100%！',
+    'Gemini quota restored to 100%! Your banked reset was applied.': 'Gemini 配额已恢复至 100%！您的储备重置已生效。',
+    'Your banked reset was applied. You can continue your conversation immediately.': '储备重置已生效，您可以立即继续对话。',
+    'Your Gemini usage does not need a reset right now (all covered limits are already at 100%).': '当前 Gemini 用量无需重置（所有受支持额度均已处于 100%）。',
+    'Banked resets cannot be used right now.': '当前暂时无法使用储备重置。',
+    'You have a banked reset': '您有可用的储备重置次数',
+    'Context Window': '上下文窗口',
+    'Instructions and tools': '系统指令与工具',
+
+    'This project is in Restricted Mode': '当前项目处于受限模式',
+    'Workspace Trust is off': '工作区信任已关闭',
+    'Workspace Trust is not available': '工作区信任暂不可用',
+    'Stay restricted': '保持受限模式',
+    'Trust': '信任',
+    'Trusted': '已信任',
+    'Trusted (inherited)': '已信任（继承自父目录）',
+    'Not trusted': '未信任',
+    'Untrust': '取消信任',
+    'Untrusted folders': '未受信任的文件夹',
+    'Trusting a folder also allows customizations in its parent folders, up to the root of its repository.': '信任文件夹后，也将允许加载其上级目录（直至仓库根目录）中的自定义项。',
+    'Trusting applies from your next message.': '信任设置将在您发送下一条消息时生效。',
+
+    'Seasonal touches': '节日氛围点缀',
+    'Small holiday details through Jan 1': '展示持续至 1 月 1 日的冬日节日小彩蛋',
+    'Hide Seasonal Touches': '隐藏节日点缀',
+    'Hide snow': '隐藏飘雪',
+
+    'Import from Chrome': '从 Chrome 导入登录态',
+    'Import selected': '导入所选站点',
+    'Chrome profile': 'Chrome 配置文件',
+    'Select Chrome profile': '选择 Chrome 配置文件',
+    'Sites in Chrome': 'Chrome 中的站点',
+    'Sites with cookies': '已保存 Cookie 的站点',
+    'Search Chrome sites': '搜索 Chrome 站点',
+    'Choose sites to sign into using your Chrome sessions. Nothing is selected until you choose it.': '选择要复用 Chrome 登录会话的网站（勾选前不会导入任何站点）。',
+    'Sign in directly on Google.': '请直接在 Google 页面完成登录。',
+    'Loading Chrome profiles\u2026': '正在加载 Chrome 配置文件...',
+    'Loading Chrome sites\u2026': '正在加载 Chrome 站点...',
+    'Loading cookies\u2026': '正在加载 Cookie...',
+    'Live browser': '实时浏览器',
+    'Browser agents': '浏览器智能体',
+    'Starting the browser\u2026': '正在启动浏览器...',
+    'Starting browser\u2026': '正在启动浏览器...',
+    'Take control': '接管操作',
+    'Take over myself': '由我亲自接管',
+    'You\u2019re in control': '当前由您接管控制',
+    'Agent paused \u2014 interact directly with the browser tab, then click Resume when done.': '智能体已暂停 \u2014 请直接在浏览器标签页中操作，完成后点击“继续”。',
+
+    'Computer app access': '桌面应用操控权限',
+    'Computer use: app permissions': '桌面操控：应用权限',
+    'Confirm before the agent continues': '请确认后再让智能体继续',
+    'Confirm sensitive action': '确认敏感操作',
+    'A sensitive action is waiting.': '有一项敏感操作等待您确认。',
+    'Deny & Stop': '拒绝并停止',
+    'Revoke all': '全部撤销',
+    'Revoke all Always': '撤销全部“始终允许”',
+    'No apps are set to Always or Never. Choose one when the agent asks to control an app.': '暂无设为“始终允许”或“从不允许”的应用。当智能体请求操控应用时可进行设置。',
+    'Rate call': '通话评分',
+    'Thanks for the feedback': '感谢您的反馈',
+    'Dictation languages': '语音听写语言',
+    'Selected dictation languages': '已选听写语言',
+    'Available dictation languages': '可选听写语言',
+    'Constrain voice dictation to selected languages in priority order. Leave empty to auto-detect.': '按优先级限定语音听写识别的语言范围，留空则自动检测。',
+    'Finalizing transcription\u2026': '正在完成语音转写...',
+    'Add Skill': '添加技能',
+    'Replace Skill': '替换技能',
+    'Upload to Remote': '上传至云端',
+    'Available Locally': '本地可用',
+    'Available in Remote': '云端可用',
+    'Workspace Settings': '工作区设置',
+    'Agent Settings': '智能体设置',
+    'Environment variables': '环境变量',
+    'Network secrets': '网络密钥 (Network Secrets)',
+    'Add Environment Variable': '添加环境变量',
+    'Add Network Secret': '添加网络密钥'
   };
 
   /**
@@ -1370,7 +1480,15 @@
     'Usage': '用量',
     'Manage': '管理',
     'Agents': '智能体',
-    'People': '成员'
+    'People': '成员',
+    'Files': '文件',
+    'Folders': '文件夹',
+    'Directories': '目录',
+    'Workflows': '工作流',
+    'Commands': '命令',
+    'Symbols': '符号',
+    'Resources': '资源',
+    'to exit': '退出'
   };
 
   /**
@@ -1742,8 +1860,121 @@
     {
       pattern: /^You don['\u2019]t have access to this (.+), so its title couldn['\u2019]t be added\.$/,
       replacement: '您无权访问此 $1，因此无法附加其标题。'
+    },
+
+    // === v2.38.0 动态模板正则匹配 ===
+    {
+      pattern: /^(\d+)% used$/,
+      replacement: '已使用 $1%'
+    },
+    {
+      pattern: /^(\d+)% of the context window used$/,
+      replacement: '上下文窗口已使用 $1%'
+    },
+    {
+      pattern: /^Context window (\d+)% full$/,
+      replacement: '上下文窗口已占用 $1%'
+    },
+    {
+      pattern: /^Context window about (\d+)% full, compacted since the last response$/,
+      replacement: '上下文窗口约占用 $1%（自上次回复后已压缩）'
+    },
+    {
+      pattern: /^([\d.,]+[KMB]?)\s+of\s+([\d.,]+[KMB]?)\s+tokens$/i,
+      replacement: '已用 $1 / 共 $2 Tokens'
+    },
+    {
+      pattern: /^(\d+)\s+available$/,
+      replacement: '$1 次可用'
+    },
+    {
+      pattern: /^(\d+)\s+banked resets?$/,
+      replacement: '$1 次储备重置'
+    },
+    {
+      pattern: /^Use banked reset \((\d+) left\)$/,
+      replacement: '使用储备重置（剩余 $1 次）'
+    },
+    {
+      pattern: /^Saved Gemini API key ending in (.+)$/,
+      replacement: '已保存尾号为 $1 的 Gemini API 密钥'
+    },
+    {
+      pattern: /^Trust folders in (.+)\?$/,
+      replacement: '信任 $1 中的文件夹？'
+    },
+    {
+      pattern: /^Upload all local \((\d+)\)$/,
+      replacement: '上传全部本地技能 ($1)'
     }
   ];
+
+  /**
+   * 预构建动态正则规则的首字符 O(1) 分桶索引，避免未命中词典的文本逐一遍历全部 80+ 条正则表达式
+   *
+   * @function buildPatternIndex
+   * @param {Array<{ pattern: RegExp, replacement: any }>} patterns - 原始正则规则数组
+   * @returns {{
+   *   charBuckets: Map<string, Array<{ pattern: RegExp, replacement: any }>>,
+   *   digitPatterns: Array<{ pattern: RegExp, replacement: any }>,
+   *   fallbackPatterns: Array<{ pattern: RegExp, replacement: any }>
+   * }} 构建好的首字符映射桶、数字前缀桶与通配兜底桶
+   * @throws {never} 不抛出异常
+   */
+  function buildPatternIndex(patterns) {
+    /** @type {Map<string, Array<{ pattern: RegExp, replacement: any }>>} */
+    const charBuckets = new Map();
+    /** @type {Array<{ pattern: RegExp, replacement: any }>} */
+    const digitPatterns = [];
+    /** @type {Array<{ pattern: RegExp, replacement: any }>} */
+    const fallbackPatterns = [];
+
+    /**
+     * 向指定首字符桶中追加单条规则
+     *
+     * @param {string} ch - 单字符键
+     * @param {{ pattern: RegExp, replacement: any }} rule - 正则规则项
+     * @returns {void}
+     * @throws {never}
+     */
+    function addCharRule(ch, rule) {
+      let arr = charBuckets.get(ch);
+      if (!arr) {
+        arr = [];
+        charBuckets.set(ch, arr);
+      }
+      arr.push(rule);
+    }
+
+    for (let i = 0; i < patterns.length; i++) {
+      const rule = patterns[i];
+      const src = rule.pattern.source;
+      const litMatch = /^\^([A-Za-z])(?![*+?])/.exec(src);
+      if (litMatch) {
+        const ch = litMatch[1];
+        if (rule.pattern.ignoreCase) {
+          addCharRule(ch.toUpperCase(), rule);
+          addCharRule(ch.toLowerCase(), rule);
+        } else {
+          addCharRule(ch, rule);
+        }
+      } else if (/^\^(?:\(\?:|\()?(\\d|\[\\d|\[0-9)/.test(src)) {
+        digitPatterns.push(rule);
+      } else {
+        fallbackPatterns.push(rule);
+      }
+    }
+
+    return { charBuckets, digitPatterns, fallbackPatterns };
+  }
+
+  const PATTERN_INDEX = buildPatternIndex(PATTERNS);
+
+  /**
+   * 合并后的弹窗、菜单、浮层与候选列表上下文选择器，将每节点 7 次独立 matches() 合并为单次原生匹配
+   * @type {string}
+   */
+  const MODAL_OR_OVERLAY_SELECTOR = '.settings-modal-container, [role="dialog"], [role="menu"], [role="listbox"], [data-mention-menu], [data-chat-mention-menu], .agy-overlay';
 
   /**
    * 需跳过翻译的元素标签选择器，避免污染代码或输入框内容
@@ -1813,7 +2044,7 @@
   }
 
   /**
-   * 根据元素自身是否匹配子页面容器快速更新局部上下文词典，避免每次递归调用 4 次 closest()
+   * 根据元素自身是否匹配子页面容器快速更新局部上下文词典，通过属性前置短路与单次组合选择器减少 DOM 调用
    *
    * @function resolveChildContextDictionary
    * @param {Element} element - 当前遍历到的元素节点
@@ -1823,10 +2054,16 @@
    */
   function resolveChildContextDictionary(element, currentDict) {
     if (!element || element.nodeType !== Node.ELEMENT_NODE) return currentDict;
-    const screen = element.getAttribute ? element.getAttribute('data-bettergravity-screen') : null;
-    if (screen === 'Plugins') return PLUGINS_SCREEN_DICTIONARY;
-    if (screen === 'Themes') return THEMES_SCREEN_DICTIONARY;
-    if (element.matches && (element.matches('.settings-modal-container') || element.matches('[role="dialog"]') || element.matches('[role="menu"]') || element.matches('[role="listbox"]') || element.matches('.agy-overlay'))) {
+    if (element.hasAttribute('data-bettergravity-screen')) {
+      const screen = element.getAttribute('data-bettergravity-screen');
+      if (screen === 'Plugins') return PLUGINS_SCREEN_DICTIONARY;
+      if (screen === 'Themes') return THEMES_SCREEN_DICTIONARY;
+    }
+    if (
+      (element.className || element.hasAttribute('role') || element.hasAttribute('data-mention-menu') || element.hasAttribute('data-chat-mention-menu')) &&
+      element.matches &&
+      element.matches(MODAL_OR_OVERLAY_SELECTOR)
+    ) {
       return SETTINGS_MODAL_DICTIONARY;
     }
     return currentDict;
@@ -1854,7 +2091,7 @@
       if (el.closest('[data-bettergravity-screen="Themes"]')) {
         return THEMES_SCREEN_DICTIONARY;
       }
-      if (el.closest('.settings-modal-container') || el.closest('[role="dialog"]') || el.closest('[role="menu"]') || el.closest('[role="listbox"]') || el.closest('.agy-overlay')) {
+      if (el.closest(MODAL_OR_OVERLAY_SELECTOR)) {
         return SETTINGS_MODAL_DICTIONARY;
       }
       return null;
@@ -1864,7 +2101,7 @@
   }
 
   /**
-   * 匹配并翻译单行纯文本字符串（支持局部上下文词典、全局静态词典与动态正则规则）
+   * 匹配并翻译单行纯文本字符串（支持局部上下文词典、全局静态词典与首字符 O(1) 分桶正则匹配）
    *
    * @function translateSingleLine
    * @param {string} line - 单行原始字符串
@@ -1889,9 +2126,35 @@
         return line.replace(trimmed, DICTIONARY[trimmed]);
       }
 
-      // 3. 正则动态匹配
-      for (let i = 0; i < PATTERNS.length; i++) {
-        const item = PATTERNS[i];
+      // 3. 动态正则首字符分桶短路匹配（所有动态 UI 提示长度均不超过 220 字符，长对话段落直接 O(1) 跳过）
+      if (trimmed.length > 220) return null;
+
+      const firstCh = trimmed[0];
+      if (firstCh >= '0' && firstCh <= '9') {
+        const dList = PATTERN_INDEX.digitPatterns;
+        for (let i = 0; i < dList.length; i++) {
+          const item = dList[i];
+          if (item.pattern.test(trimmed)) {
+            const replaced = trimmed.replace(item.pattern, /** @type {any} */ (item.replacement));
+            return line.replace(trimmed, replaced);
+          }
+        }
+      } else {
+        const cList = PATTERN_INDEX.charBuckets.get(firstCh);
+        if (cList) {
+          for (let i = 0; i < cList.length; i++) {
+            const item = cList[i];
+            if (item.pattern.test(trimmed)) {
+              const replaced = trimmed.replace(item.pattern, /** @type {any} */ (item.replacement));
+              return line.replace(trimmed, replaced);
+            }
+          }
+        }
+      }
+
+      const fList = PATTERN_INDEX.fallbackPatterns;
+      for (let i = 0; i < fList.length; i++) {
+        const item = fList[i];
         if (item.pattern.test(trimmed)) {
           const replaced = trimmed.replace(item.pattern, /** @type {any} */ (item.replacement));
           return line.replace(trimmed, replaced);
@@ -2627,6 +2890,9 @@
     let resizeObserver = null;
     /** @type {MutationObserver|null} */
     let bodyObserver = null;
+    /** @type {MutationObserver|null} */
+    let holeSubtreeObserver = null;
+    let holeSubtreeWatching = false;
     /** @type {Set<Element>} */
     const observedHoles = new Set();
 
@@ -2659,6 +2925,10 @@
             document.documentElement.style.removeProperty('--bg-browser-hole-clip');
             lastClipValue = '';
           }
+          if (holeSubtreeObserver && holeSubtreeWatching) {
+            holeSubtreeObserver.disconnect();
+            holeSubtreeWatching = false;
+          }
           if (resizeObserver && observedHoles.size > 0) {
             resizeObserver.disconnect();
             observedHoles.clear();
@@ -2678,6 +2948,7 @@
         const holeNodes = document.querySelectorAll('[data-browser-hole]:not([data-browser-hole="false"])');
         const currentSet = new Set();
         const segments = ['0px 0px, 100vw 0px, 100vw 100vh, 0px 100vh, 0px 0px'];
+        let validHoleCount = 0;
 
         for (let i = 0; i < holeNodes.length; i++) {
           const el = holeNodes[i];
@@ -2693,7 +2964,19 @@
           const r = roundHalfPx(Math.max(l, rect.right));
           const b = roundHalfPx(Math.max(t, rect.bottom));
           if (r - l < 1 || b - t < 1) continue;
+          validHoleCount++;
           segments.push(`0px 0px, ${l}px ${t}px, ${r}px ${t}px, ${r}px ${b}px, ${l}px ${b}px, ${l}px ${t}px, 0px 0px`);
+        }
+
+        // 一旦有效洞口已挂载并交由 ResizeObserver 监听，立即断开全树监听，杜绝聊天输出/滚动时的强制回流卡顿
+        if (holeSubtreeObserver) {
+          if (validHoleCount > 0 && holeSubtreeWatching) {
+            holeSubtreeObserver.disconnect();
+            holeSubtreeWatching = false;
+          } else if (validHoleCount === 0 && !holeSubtreeWatching) {
+            holeSubtreeObserver.observe(document.body, { childList: true, subtree: true });
+            holeSubtreeWatching = true;
+          }
         }
 
         if (resizeObserver) {
@@ -2752,25 +3035,23 @@
         });
       }
       if (typeof MutationObserver === 'function' && document.body) {
-        bodyObserver = new MutationObserver((mutations) => {
+        // 当 body 洞口状态变化时同步立即计算裁剪坐标，消除等待 rAF 导致的 1 帧闪黑
+        bodyObserver = new MutationObserver(() => {
           if (!active) return;
-          for (let i = 0; i < mutations.length; i++) {
-            const m = mutations[i];
-            if (m.type === 'attributes') {
-              scheduleHoleClipSync();
-              return;
-            }
-            if (m.type === 'childList' && document.body.getAttribute('data-has-browser-hole') === 'true') {
-              scheduleHoleClipSync();
-              return;
-            }
+          if (rafId && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
           }
+          syncHoleClipNow();
         });
         bodyObserver.observe(document.body, {
           attributes: true,
-          attributeFilter: ['data-has-browser-hole', 'data-has-drawer-browser-hole', 'data-has-three-layer-browser-hole'],
-          childList: true,
-          subtree: true
+          attributeFilter: ['data-has-browser-hole', 'data-has-drawer-browser-hole', 'data-has-three-layer-browser-hole']
+        });
+
+        holeSubtreeObserver = new MutationObserver(() => {
+          if (!active) return;
+          scheduleHoleClipSync();
         });
       }
       window.addEventListener('resize', scheduleHoleClipSync, { passive: true });
@@ -2791,6 +3072,8 @@
       }
       window.removeEventListener('resize', scheduleHoleClipSync);
       if (bodyObserver) bodyObserver.disconnect();
+      if (holeSubtreeObserver) holeSubtreeObserver.disconnect();
+      holeSubtreeWatching = false;
       if (resizeObserver) resizeObserver.disconnect();
       observedHoles.clear();
       if (typeof document !== 'undefined' && document.documentElement) {
@@ -3050,9 +3333,58 @@
     };
   }
 
+  /**
+   * 自动关闭 Antigravity 2.38.0 节日飘雪与输入框结霜特效，使 React 彻底卸载双层 <canvas> 与全局指针监听。
+   *
+   * @returns {() => void} 清理定时器的销毁函数
+   * @throws {never} 内部捕获所有存储或 DOM 访问异常，不向外抛出异常
+   */
+  function disableSeasonalTouches() {
+    const STORAGE_KEY = 'jetski.seasonalTouches.enabled';
+    const DISMISS_SELECTOR = '[data-testid="holiday-frost-dismiss-button"]';
+
+    /**
+     * 写入本地偏好并触发已挂载冰霜组件的原生卸载按钮。
+     *
+     * @returns {void} 无返回值
+     * @throws {never} 异常已在内部安全捕获
+     */
+    const applyDisable = () => {
+      try {
+        const storage = (typeof localStorage !== 'undefined' && localStorage)
+          || (typeof window !== 'undefined' && window && window.localStorage);
+        if (storage && typeof storage.getItem === 'function' && typeof storage.setItem === 'function') {
+          if (storage.getItem(STORAGE_KEY) !== 'false') {
+            storage.setItem(STORAGE_KEY, 'false');
+          }
+        }
+      } catch (_) {
+        // 忽略受限沙箱环境下的 localStorage 访问异常
+      }
+
+      try {
+        if (typeof document !== 'undefined' && document && typeof document.querySelector === 'function') {
+          const dismissBtn = document.querySelector(DISMISS_SELECTOR);
+          if (dismissBtn && typeof dismissBtn.click === 'function') {
+            dismissBtn.click();
+          }
+        }
+      } catch (_) {
+        // 忽略 DOM 查询或点击异常
+      }
+    };
+
+    applyDisable();
+    const retryTimer = setTimeout(applyDisable, 800);
+    return () => {
+      clearTimeout(retryTimer);
+    };
+  }
+
   // 执行启动并注册清理回调
   if (typeof plugin !== 'undefined' && plugin && typeof plugin.onDispose === 'function') {
-    plugin.log?.info('正在启动 Antigravity 2.0 深度简体中文汉化插件 (v1.5 - 适配 Antigravity 2.37.0)...');
+    plugin.log?.info('正在启动 Antigravity 2.0 深度简体中文汉化插件 (v1.6 - 适配 Antigravity 2.38.0 性能加速版)...');
+    const disposeSeasonalTouches = disableSeasonalTouches();
     const observer = initLocalization();
 
     // 启动高可靠窗口控制条透明化保活
@@ -3068,6 +3400,7 @@
     const disposeSidebarHoverKeeper = startSidebarHoverSmoothKeeper();
 
     plugin.onDispose(function () {
+      disposeSeasonalTouches();
       observer.disconnect();
       disposeTitleBarKeeper();
       disposeMermaidKeeper();
@@ -3079,6 +3412,7 @@
     // 独立运行容错
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
+        disableSeasonalTouches();
         initLocalization();
         startTitleBarKeeper();
         startMermaidTransparencyKeeper();
@@ -3086,6 +3420,7 @@
         startSidebarHoverSmoothKeeper();
       }, { once: true });
     } else {
+      disableSeasonalTouches();
       initLocalization();
       startTitleBarKeeper();
       startMermaidTransparencyKeeper();

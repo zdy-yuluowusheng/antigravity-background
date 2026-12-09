@@ -1208,9 +1208,39 @@
         continue;
       }
 
-      // 处于 conversation-view 内但不在单个已定位组件中（如整轮节点替换/移除），回退到全量扫描
-      needFullScan = true;
-      hasWork = true;
+      // 处于 conversation-view 内但不在 toolbar / agent-response 内（例如实时思考计时、工具调用步骤、表情回应等高频局部更新）：
+      // 仅当本次变更真正移除了包含回合正文或工具栏的结构节点（如撤回/分叉回合），或新增了包含回复正文的大容器时，才回退全量扫描，彻底消除流式思考期间 60fps 全量重扫风暴。
+      if (m.type === 'childList') {
+        let structuralTurnChange = false;
+        for (let r = 0; r < m.removedNodes.length; r += 1) {
+          const rn = m.removedNodes[r];
+          if (
+            rn instanceof Element &&
+            (rn.matches(TOOLBAR_SELECTOR) ||
+              rn.matches(AGENT_RESPONSE_SELECTOR) ||
+              (rn.firstElementChild && (rn.querySelector(TOOLBAR_SELECTOR) || rn.querySelector(AGENT_RESPONSE_SELECTOR))))
+          ) {
+            structuralTurnChange = true;
+            break;
+          }
+        }
+        if (!structuralTurnChange) {
+          for (let a = 0; a < m.addedNodes.length; a += 1) {
+            const an = m.addedNodes[a];
+            if (
+              an instanceof Element &&
+              (an.matches(AGENT_RESPONSE_SELECTOR) || (an.firstElementChild && an.querySelector(AGENT_RESPONSE_SELECTOR)))
+            ) {
+              structuralTurnChange = true;
+              break;
+            }
+          }
+        }
+        if (structuralTurnChange) {
+          needFullScan = true;
+          hasWork = true;
+        }
+      }
     }
 
     return { hasWork, needFullScan };

@@ -1,8 +1,8 @@
 /**
  * @name        透明UI主题
- * @description 基于 wallhaven 晨雾松林丁达尔光壁纸定制的高级透明主题 (v2.37.0 表情互动胶囊、模型套餐分组与全栈镂空适配版)
+ * @description 基于 wallhaven 晨雾松林丁达尔光壁纸定制的高级透明主题 (v2.38.0 全新特性适配与选择器性能加速版)
  * @author      Antigravity Assistant
- * @version     2.37.0
+ * @version     2.38.0
  */
 
 /* ================= 1. 变量与纯黑容器全面穿透 (含 v2.36.0/v2.37.0 统一 agy-theme 主题引擎适配) ================= */
@@ -113,11 +113,11 @@ body::before {
     will-change: transform !important;
 }
 
-/* v2.36.0 原生 WebContentsView 内置浏览器镂空透视兼容：
+/* v2.36.0+ 原生 WebContentsView 内置浏览器镂空透视兼容：
    1. 配合插件动态测量的 --bg-browser-hole-clip (polygon evenodd)，精准裁空 [data-browser-hole] 矩形洞口以透视下层网页，其余全屏区域完整保留晨雾壁纸；
-   2. 若未启用插件导致该变量缺省，自动回退为裁空隐藏壁纸伪元素，优先确保内置浏览器网页画面绝不被壁纸遮挡。 */
+   2. 默认回退为 none，确保在插件同步计算前的过渡瞬间绝不会把整张壁纸裁空导致闪黑。 */
 body[data-has-browser-hole="true"]::before {
-    clip-path: var(--bg-browser-hole-clip, inset(0 0 0 100%)) !important;
+    clip-path: var(--bg-browser-hole-clip, none) !important;
 }
 
 body[data-has-browser-hole="true"] [data-split-sash],
@@ -512,14 +512,11 @@ div[role="article"].sticky,
  * 3. 顶部语言/说明栏与下方实际命令/代码之间统一仅用一条贯穿左右的 1px 极细横线分割，顶栏图标按钮平时无框、悬停微光。
  */
 
-/* 8.1.1 代码块与命令行块最外层根卡片：严格单层通透外框 */
+/* 8.1.1 代码块与命令行块最外层根卡片：严格单层通透外框（v2.38.0 性能重构：直接命中原生 .md-code-surface 与受限直接子代，彻底移除无边界后代 :not(:has(...)) 回溯风暴） */
 :where([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
-    div[class*="whitespace-pre-wrap"][class*="rounded"],
-    div[class*="word-break-all"][class*="rounded"],
-    div[class*="whitespace-pre-wrap"][class*="bg-muted"],
-    [class*="agy-code-block"],
+    .md-code-surface,
     [data-testid*="code-block"]:not(pre):not(code),
-    div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"], [data-testid="changed-files-card"], .files-changed-header)):not(:has(> :nth-child(4))):not([data-testid="conversation-view"]):not([data-testid="autoscroll-viewport"]):not([data-testid="agent-response"]):not([data-testid*="message"]):not([role="article"]):not(.prose):not([class*="prose"]):not([class*="message"]):not([class*="bubble"]):not([class*="takeover"]):not(.agy-callout):not(.fqa-card):not([data-testid="artifact-card"]):not(.artifact-card)
+    div:is(.rounded-lg, .rounded-xl):has(> .code-block):not(:has(> p, > ul, > ol, > table, > :nth-child(3)))
 ) {
     background-color: transparent !important;
     background: transparent !important;
@@ -533,26 +530,16 @@ div[role="article"].sticky,
 
 /* 当代码块根卡片包含“顶栏 + 代码体”上下分区时，归零外层内边距（消除 Onyx p-1 缩进缝隙），使中间分割线 100% 左右贯通 */
 :where([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
-    div[class*="whitespace-pre-wrap"][class*="rounded"],
-    div[class*="word-break-all"][class*="rounded"],
-    div[class*="whitespace-pre-wrap"][class*="bg-muted"],
-    [class*="agy-code-block"],
-    [data-testid*="code-block"]:not(pre):not(code),
-    div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"], [data-testid="changed-files-card"], .files-changed-header)):not(:has(> :nth-child(4))):not([data-testid="conversation-view"]):not([data-testid="autoscroll-viewport"]):not([data-testid="agent-response"]):not([data-testid*="message"]):not([role="article"]):not(.prose):not([class*="prose"]):not([class*="message"]):not([class*="bubble"]):not([class*="takeover"]):not(.agy-callout):not(.fqa-card):not([data-testid="artifact-card"]):not(.artifact-card)
-):has(> div:first-child:not(:has(pre, .code-block)):has(+ div, + pre)) {
+    .md-code-surface,
+    [data-testid*="code-block"]:not(pre):not(code)
+):has(> div:first-child + div, > div:first-child + pre) {
     padding: 0 !important;
 }
 
-/* 8.1.2 内部多层套娃彻底清零：代码块根卡片内部的所有嵌套子容器（内胆框、.p-3、.code-block、pre、code、语法高亮层）一律无框、无圆角、纯透明 */
-html body :is(
-    div[class*="whitespace-pre-wrap"][class*="rounded"],
-    div[class*="word-break-all"][class*="rounded"],
-    div[class*="whitespace-pre-wrap"][class*="bg-muted"],
-    [class*="agy-code-block"],
-    [data-testid*="code-block"]:not(pre):not(code),
-    [data-testid="conversation-view"] div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"], [data-testid="changed-files-card"], .files-changed-header)):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not([data-testid*="message"]):not([role="article"]):not(.prose):not([class*="prose"]):not([class*="message"]):not([class*="bubble"]):not([class*="takeover"]):not(.agy-callout):not(.fqa-card):not([data-testid="artifact-card"]):not(.artifact-card),
-    [data-aux-pane-open] div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote)):not(:has(> :nth-child(4))):not(.prose):not([class*="prose"]):not(.fqa-card)
-) :is(div, pre, code, section):not(button *):not([role="button"] *),
+/* 8.1.2 内部多层套娃彻底清零：代码块根卡片内部的所有嵌套子容器（.p-3、.code-block、pre、code、语法高亮层）一律无框、无圆角、纯透明 */
+:is(.md-code-surface, [data-testid*="code-block"]:not(pre):not(code)) > :is(div, pre, code, section):not(:first-child:has(+ div, + pre)),
+:is(.md-code-surface, [data-testid*="code-block"]:not(pre):not(code)) :is(.code-block, pre, code, .code-line, .line-content),
+pre:has(> .md-code-surface),
 pre code,
 .code-block,
 .code-block pre,
@@ -572,38 +559,19 @@ pre code,
 }
 
 /* 消除原内胆代码区的外边距缩进，并为直接挂载的裸 pre 代码体兜底内边距 */
-html body :is(
-    div[class*="whitespace-pre-wrap"][class*="rounded"],
-    div[class*="word-break-all"][class*="rounded"],
-    div[class*="whitespace-pre-wrap"][class*="bg-muted"],
-    [class*="agy-code-block"],
-    [data-testid*="code-block"]:not(pre):not(code),
-    [data-testid="conversation-view"] div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"], [data-testid="changed-files-card"], .files-changed-header)):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not([data-testid*="message"]):not([role="article"]):not(.prose):not([class*="prose"]):not([class*="message"]):not([class*="bubble"]):not([class*="takeover"]):not(.agy-callout):not(.fqa-card):not([data-testid="artifact-card"]):not(.artifact-card)
-) > :nth-child(2) {
+:is(.md-code-surface, [data-testid*="code-block"]:not(pre):not(code)) > :nth-child(2) {
     margin: 0 !important;
 }
 
-html body :is(
-    div[class*="whitespace-pre-wrap"][class*="rounded"],
-    div[class*="word-break-all"][class*="rounded"],
-    div[class*="whitespace-pre-wrap"][class*="bg-muted"],
-    [class*="agy-code-block"],
-    [data-testid*="code-block"]:not(pre):not(code),
-    [data-testid="conversation-view"] div:is([class*="rounded"], [class*="border"]):has(> pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote)):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not(.prose):not([class*="prose"])
-) > pre:nth-child(2) {
+:is(.md-code-surface, [data-testid*="code-block"]:not(pre):not(code)) > pre:nth-child(2) {
     padding: 10px 12px !important;
 }
 
 /* 8.1.3 代码块顶部语言/类型标题栏（如 bash、text、js 与右侧 @ / 复制按钮）：贯穿左右的 1px 细横线分割 */
-html body :is(
-    div[class*="whitespace-pre-wrap"] > div[class*="border-b"],
-    div[class*="whitespace-pre-wrap"] > div[class*="rounded-t"],
-    div[class*="border-border"][class*="rounded-t"],
-    div[class*="whitespace-pre-wrap"][class*="rounded"] > div:first-child:not(:has(pre, .code-block)):has(+ div, + pre),
-    div[class*="word-break-all"][class*="rounded"] > div:first-child:not(:has(pre, .code-block)):has(+ div, + pre),
-    [class*="agy-code-block"] > div:first-child:not(:has(pre, .code-block)):has(+ div, + pre),
-    [data-testid*="code-block"]:not(pre):not(code) > div:first-child:not(:has(pre, .code-block)):has(+ div, + pre),
-    [data-testid="conversation-view"] div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > div > .code-block, > div > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"], [data-testid="changed-files-card"], .files-changed-header)):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not([data-testid*="message"]):not([role="article"]):not(.prose):not([class*="prose"]):not([class*="message"]):not([class*="bubble"]):not([class*="takeover"]):not(.agy-callout):not(.fqa-card):not([data-testid="artifact-card"]):not(.artifact-card) > div:first-child:not(:has(pre, .code-block)):has(+ div, + pre)
+:where([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
+    .md-code-surface > div:first-child:has(+ div, + pre),
+    [data-testid*="code-block"]:not(pre):not(code) > div:first-child:has(+ div, + pre),
+    div[class*="border-border"][class*="rounded-t"]
 ) {
     margin: 0 !important;
     padding: 6px 12px !important;
@@ -619,14 +587,11 @@ html body :is(
     -webkit-backdrop-filter: none !important;
 }
 
-/* 顶栏右侧次要图标按钮（@ 引用、复制等）：平时无框纯透明，仅悬停微光（收窄作用域，避免侧边栏按钮悬停触发 :has 回溯） */
-:is([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
-    div[class*="whitespace-pre-wrap"][class*="rounded"],
-    div[class*="word-break-all"][class*="rounded"],
-    [class*="agy-code-block"],
-    [data-testid*="code-block"]:not(pre):not(code),
-    div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"])):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not(.prose):not([class*="prose"])
-) > div:first-child:not(:has(pre, .code-block)) button:not([data-project-card]) {
+/* 顶栏右侧次要图标按钮（@ 引用、复制等）：平时无框纯透明，仅悬停微光 */
+:where([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
+    .md-code-surface > div:first-child:has(+ div, + pre),
+    [data-testid*="code-block"]:not(pre):not(code) > div:first-child:has(+ div, + pre)
+) button {
     background-color: transparent !important;
     background: transparent !important;
     border: none !important;
@@ -636,13 +601,10 @@ html body :is(
     transition: background-color 0.16s ease, color 0.16s ease !important;
 }
 
-:is([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
-    div[class*="whitespace-pre-wrap"][class*="rounded"],
-    div[class*="word-break-all"][class*="rounded"],
-    [class*="agy-code-block"],
-    [data-testid*="code-block"]:not(pre):not(code),
-    div:is([class*="rounded"], [class*="border"]):has(> .code-block, > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"])), > div > .code-block, > div > pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))):not(:has(p, h1, h2, h3, h4, h5, h6, ul, ol, table, blockquote, [data-testid="run-command-step"], [data-testid*="-collapsible"])):not(:has(> :nth-child(4))):not([data-testid="agent-response"]):not(.prose):not([class*="prose"])
-) > div:first-child:not(:has(pre, .code-block)) button:not([data-project-card]):hover {
+:where([data-testid="conversation-view"], [data-aux-pane-open], [role="dialog"]) :is(
+    .md-code-surface > div:first-child:has(+ div, + pre),
+    [data-testid*="code-block"]:not(pre):not(code) > div:first-child:has(+ div, + pre)
+) button:hover {
     background-color: rgba(255, 255, 255, 0.12) !important;
     background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
@@ -2218,7 +2180,7 @@ div[data-side][class*="shadow"]:not([role="presentation"]),
 [data-testid*="mention-menu"],
 [data-testid*="slash-menu"],
 [data-testid*="command-menu"],
-#typeahead-menu,
+#typeahead-menu > .typeahead-popover,
 [data-base-ui-portal] div[role="menu"],
 [data-base-ui-portal] div[role="listbox"]:not([data-testid="side-panel-new-tab-view"] *),
 div[data-portal] div[role="menu"],
@@ -2247,6 +2209,25 @@ div[data-portal] div[role="listbox"] {
     transition: opacity 0.12s ease-out !important;
     isolation: isolate !important;
     z-index: 99999 !important;
+}
+
+/* Lexical 编辑器输入 @ 或 / 时挂载于 body 的选区坐标定位锚点 (#typeahead-menu)：
+ * 真实候选菜单已通过 Portal 渲染至输入框顶部 ([data-mention-menu])，该锚点仅作几何测量且内部为空；
+ * 必须强制保持全透明、无边框、无阴影且 pointer-events: none，彻底消除文字正下方跟随出现的黑色椭圆框及点击遮挡。
+ */
+#typeahead-menu {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
+}
+
+#typeahead-menu > .typeahead-popover {
+    pointer-events: auto !important;
 }
 
 /* 当一级菜单包含展开的二级子菜单（如模型思考深度等级弹窗 Low/Medium/High/Extra High）时，
@@ -2808,8 +2789,11 @@ body[data-agy-theme].dark .agy-user-bubble-frame,
 
 body[data-agy-theme] .agy-user-bubble,
 body[data-agy-theme].dark .agy-user-bubble,
+body[data-agy-theme] .agy-user-bubble.agy-user-bubble-tinted,
+body[data-agy-theme].dark .agy-user-bubble.agy-user-bubble-tinted,
 [data-testid="user-message-bubble"].agy-user-bubble,
-.agy-user-bubble {
+.agy-user-bubble,
+.agy-user-bubble.agy-user-bubble-tinted {
     background-color: transparent !important;
     background: transparent !important;
     border: none !important;
@@ -2867,6 +2851,13 @@ body[data-agy-theme].dark .agy-sidebar-row[data-selected="true"]:hover,
     --row-bg: transparent !important;
     border: 1px solid rgba(52, 211, 153, 0.22) !important;
     border-radius: 8px !important;
+}
+
+body[data-agy-theme] .agy-sidebar-row[data-pill-rail="true"],
+body[data-agy-theme] .agy-sidebar-row[data-pill-rail="true"]:hover,
+body[data-agy-theme] .agy-sidebar-row[data-pill-rail="true"][data-selected="true"],
+.agy-sidebar-row[data-pill-rail="true"] {
+    border-radius: 9999px !important;
 }
 
 body[data-agy-theme] .agy-row-actions,
@@ -3101,10 +3092,11 @@ body[data-agy-theme] .agy-card:not(.agy-card .agy-card):not([data-testid="conver
     border-color: rgba(255, 255, 255, 0.12) !important;
 }
 
-/* 防止任何 .agy-card 内部嵌套的二层 .agy-card 或内胆容器再次产生套娃边框 */
+/* 防止任何 .agy-card 内部嵌套的二层 .agy-card 或代码块内胆容器再次产生套娃边框 */
 body[data-agy-theme] .agy-card .agy-card,
 .agy-card .agy-card,
-body[data-agy-theme] [data-testid="conversation-view"] div:has(.code-block, pre:not(:has(.mermaid-wrapper, img[alt*="Mermaid"]))) .agy-card {
+body[data-agy-theme] .md-code-surface .agy-card,
+body[data-agy-theme] .code-block .agy-card {
     background: transparent !important;
     background-color: transparent !important;
     border: none !important;
@@ -3418,4 +3410,96 @@ button[data-testid="session-message-quote-block"]:hover {
     background: transparent !important;
     background-color: transparent !important;
 }
+
+/* ================= 19.10 v2.38.0 新增特性适配与节日飘雪冰霜特效屏蔽 ================= */
+/*
+ * 1. 屏蔽 12 月节日飘雪与输入框四角冰霜裂纹特效（holiday-snow-overlay / holiday-frost-overlay）：
+ *    冰霜晶体白线在深色晨雾森林毛玻璃输入框四角会产生类似玻璃划痕的视觉割裂感，
+ *    此处通过 CSS 强制隐藏全部雪花/结霜画布、积雪碰撞热区与关闭按钮，配合汉化插件自动关闭偏好彻底释放双层 <canvas> 渲染开销。
+ */
+[data-testid="holiday-snow-overlay"],
+[data-testid="holiday-frost-overlay"],
+[data-testid="holiday-snow-ridge-hit"],
+[data-testid="holiday-frost-dismiss-button"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/*
+ * 2. 2.38.0 新增横幅、桌面操控审批卡片与额度重置库徽章微光适配：
+ *    消除归档恢复横幅（bg-muted）与急停提示/重置库徽章（bg-secondary #272727）的实心灰黑块，为桌面确认卡补齐琥珀警示微光底色。
+ */
+[data-testid="archived-chat-banner"] {
+    background-color: rgba(15, 24, 20, 0.42) !important;
+    background: rgba(15, 24, 20, 0.42) !important;
+    backdrop-filter: blur(12px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-testid="computer-confirmation-card"] {
+    background-color: rgba(22, 24, 18, 0.56) !important;
+    background: rgba(22, 24, 18, 0.56) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+
+[data-testid="computer-stop-all-notice"],
+[data-testid="banked-resets-covered-badge"] {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: rgba(255, 255, 255, 0.90) !important;
+}
+
+/*
+ * 3. 2.38.0 原生实时浏览器视图（live-browser-view / live-browser-tab-strip）与上下文用量圆环面板（context-usage-panel）：
+ */
+[data-testid="live-browser-view"] {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+[data-testid="live-browser-view"] > div:first-child,
+[data-testid="live-browser-tab-strip"] {
+    background-color: rgba(13, 21, 18, 0.42) !important;
+    background: rgba(13, 21, 18, 0.42) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+[data-testid="live-browser-tab"]:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-testid="live-browser-tab"][aria-selected="true"] {
+    background-color: rgba(52, 211, 153, 0.16) !important;
+    color: #ffffff !important;
+}
+
+[data-testid="context-usage-panel"] div[role="img"].bg-muted {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+
+/*
+ * 4. 2.38.0 着色用户气泡（.agy-user-bubble-tinted）与协作者气泡（.agy-teammate-bubble）单层外框微调：
+ */
+body[data-agy-theme] .agy-user-bubble-frame:has(> .agy-user-bubble-tinted),
+body[data-agy-theme].dark .agy-user-bubble-frame:has(> .agy-user-bubble-tinted) {
+    background-color: rgba(18, 36, 29, 0.30) !important;
+    background: rgba(18, 36, 29, 0.30) !important;
+    border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+body[data-agy-theme] .agy-teammate-bubble,
+body[data-agy-theme].dark .agy-teammate-bubble,
+.agy-teammate-bubble {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18) !important;
+    border: 1px solid color-mix(in oklab, var(--session-speaker-accent, rgba(255, 255, 255, 0.3)) 32%, rgba(255, 255, 255, 0.12)) !important;
+}
+
 
